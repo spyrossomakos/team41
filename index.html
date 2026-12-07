@@ -240,12 +240,31 @@
       .profile-history-pin { flex: 0 0 auto; color: var(--accent); }
       .profile-history-detail { display: block; margin-top: 2px; color: #82949c; font-size: 10px; }
       .profile-history-empty { padding: 20px 14px; border: 1px dashed rgba(192,214,224,.18); border-radius: 10px; color: #9aaab1; font-size: 11px; line-height: 1.55; text-align: center; }
+      .reminder-settings { margin-bottom: 18px; padding: 15px; border: 1px solid rgba(158,213,206,.18); border-radius: 12px; background: linear-gradient(120deg,rgba(158,213,206,.07),rgba(255,255,255,.025)); }
+      .reminder-settings-title { margin: 0; color: #e4edf0; font-size: 13px; font-weight: 600; }
+      .reminder-settings-copy { margin: 5px 0 11px; color: #9cadb5; font-size: 10px; line-height: 1.5; }
+      .reminder-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .reminder-settings-actions .travel-tool-button { min-height: 36px; padding: 0 12px; font-size: 10px; }
+      .reminder-settings-status { min-height: 14px; margin: 9px 0 0; color: #9ed5ce; font-size: 10px; line-height: 1.45; }
+      .travel-reminder-nudge { position: fixed; z-index: 75; right: 24px; bottom: 24px; display: grid; width: min(390px,calc(100vw - 32px)); gap: 12px; padding: 17px; border: 1px solid rgba(158,213,206,.36); border-radius: 16px; background: linear-gradient(145deg,rgba(20,40,49,.92),rgba(8,15,23,.94)); box-shadow: 0 20px 60px rgba(0,0,0,.42),0 0 34px rgba(83,191,181,.14),inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(24px); animation: reminder-nudge-enter 280ms cubic-bezier(.2,.8,.2,1) both; }
+      .travel-reminder-nudge[hidden] { display: none; }
+      .reminder-nudge-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .reminder-nudge-kicker { margin: 0; color: #9ed5ce; font: 9px ui-monospace,monospace; letter-spacing: .13em; text-transform: uppercase; }
+      .reminder-nudge-close { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(192,214,224,.17); border-radius: 50%; background: rgba(255,255,255,.045); color: #c3d0d5; font-size: 17px; cursor: pointer; }
+      .reminder-nudge-close:hover { border-color: var(--accent); color: var(--accent); }
+      .reminder-nudge-message { margin: 0; color: #e8f1f3; font-size: 13px; line-height: 1.6; }
+      .reminder-nudge-actions { display: flex; justify-content: flex-end; }
+      .reminder-nudge-actions .travel-tool-button { min-height: 36px; padding: 0 14px; border-color: rgba(158,213,206,.34); background: rgba(158,213,206,.12); color: #d9fff6; }
+      @keyframes reminder-nudge-enter { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
       .travel-modal-close { position: absolute; top: 12px; right: 12px; display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.04); color: #c3d0d5; font-size: 18px; cursor: pointer; }
       .travel-modal-close:hover { border-color: var(--accent); color: var(--accent); }
       .travel-modal-kicker { margin: 0 0 8px; color: var(--accent); font: 10px ui-monospace,monospace; letter-spacing: .15em; text-transform: uppercase; }
       .travel-modal-title { margin: 0; padding-right: 28px; font-size: clamp(24px,6vw,36px); font-weight: 550; letter-spacing: -.035em; }
       .travel-modal-copy { color: #aebdc4; font-size: 12px; line-height: 1.6; }
       .pin-dialog-form { display: grid; gap: 14px; margin-top: 20px; }
+      .pin-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .pin-dialog-actions .travel-tool-button { min-height: 40px; }
+      .pin-dialog-actions .auth-submit { min-width: 150px; flex: 1 1 auto; }
       .pin-coordinates { color: #8699a2; font: 10px ui-monospace,monospace; }
       .recap-card { width: min(100%,680px); min-height: min(70vh,560px); display: flex; flex-direction: column; justify-content: center; }
       .recap-card { width: min(100%,760px); max-height: min(92vh,860px); overflow: hidden; padding: 30px; border-color: rgba(158,213,206,.3); background: radial-gradient(ellipse at 10% 0%,rgba(107,80,170,.2),transparent 42%),radial-gradient(ellipse at 95% 90%,rgba(50,149,145,.14),transparent 42%),linear-gradient(145deg,rgba(18,25,48,.96),rgba(6,12,22,.97)); box-shadow: 0 30px 110px rgba(0,0,0,.68),0 0 70px rgba(105,102,227,.13); }
@@ -487,6 +506,7 @@
         color: #0b171a;
       }
       .mini-field {
+        position: relative;
         display: grid;
         gap: 6px;
         color: #c0d0d7;
@@ -515,6 +535,13 @@
         border-color: rgba(158,213,206,.72);
         box-shadow: 0 0 0 3px rgba(158,213,206,.08);
       }
+      .wishlist-suggestions { position: absolute; top: calc(100% + 5px); right: 0; left: 0; z-index: 12; max-height: min(40vh,280px); overflow: auto; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: #101820; box-shadow: 0 14px 34px rgba(0,0,0,.48); }
+      .wishlist-suggestions[hidden] { display: none; }
+      .wishlist-suggestion { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+      .wishlist-suggestion:hover, .wishlist-suggestion:focus-visible { background: rgba(158,213,206,.1); outline: none; }
+      .wishlist-suggestion small { display: block; margin-top: 2px; color: var(--muted); font: 10px system-ui,sans-serif; text-transform: none; letter-spacing: 0; }
+      .wishlist-suggestions-status { padding: 9px 10px; color: var(--muted); font: 10px/1.5 system-ui,sans-serif; text-transform: none; letter-spacing: 0; }
+      .wishlist-input-status { min-height: 16px; margin: 4px 0 0; color: #ffb5a8; font: 10px/1.5 system-ui,sans-serif; text-transform: none; letter-spacing: 0; }
       .travel-card-actions {
         display: flex;
         gap: 7px;
@@ -660,6 +687,7 @@
         .travel-tools { bottom: 12px; left: 50%; width: max-content; max-width: calc(100vw - 24px); flex-wrap: wrap; }
         .travel-tool-button { min-height: 38px; padding: 0 12px; }
         .pin-mode-status { bottom: 112px; }
+        .travel-reminder-nudge { right: 14px; bottom: 86px; }
       }
       @media (max-width: 480px) {
         .search-dock { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
@@ -673,6 +701,7 @@
         .travel-tool-icon { font-size: 13px; }
         .panel-content { padding-bottom: 165px; }
         .pin-mode-status { bottom: 154px; }
+        .travel-reminder-nudge { right: 12px; bottom: 178px; }
         .travel-modal { padding: 12px; }
         .travel-modal-card { padding: 23px 18px; }
         .collection-modal-card { padding: 0; }
@@ -789,8 +818,10 @@
                 <button class="ghost-button" id="add-current-wishlist-button" type="button">Add current</button>
               </div>
               <label class="mini-field" for="wishlist-input">Add a destination to plan later
-                <input class="visit-input" id="wishlist-input" type="text" placeholder="Kyiv, Ukraine" />
+                <input class="visit-input" id="wishlist-input" type="text" placeholder="Kyiv, Ukraine" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wishlist-suggestions" autocomplete="off" />
+                <div class="wishlist-suggestions" id="wishlist-suggestions" role="listbox" hidden></div>
               </label>
+              <p class="wishlist-input-status" id="wishlist-input-status" role="status" aria-live="polite"></p>
               <div class="travel-card-actions">
                 <button class="primary-button" id="add-wishlist-button" type="button">Add to wishlist</button>
               </div>
@@ -815,14 +846,19 @@
         <button class="travel-modal-close" id="pin-dialog-close" type="button" aria-label="Close">×</button>
         <p class="travel-modal-kicker">A place you remember</p>
         <h2 class="travel-modal-title" id="pin-dialog-title">Drop a travel pin</h2>
-        <p class="travel-modal-copy">Give this spot a name. We’ll save it to your Elsewhere profile and find a few nearby places to bring the memory back.</p>
+        <p class="travel-modal-copy">Keep this exact spot, adjust it on the globe, or find a place by name. You can edit the label before saving.</p>
         <form class="pin-dialog-form" id="pin-dialog-form">
           <label class="auth-field" for="pin-name-input">Place or destination name
             <input id="pin-name-input" type="text" maxlength="80" placeholder="e.g. Kyoto, Japan" required />
           </label>
           <span class="pin-coordinates" id="pin-coordinates"></span>
           <p class="auth-status" id="pin-dialog-status" role="status" aria-live="polite"></p>
-          <button class="auth-submit" type="submit">Save this pin</button>
+          <div class="pin-dialog-actions">
+            <button class="travel-tool-button" id="pin-preview-destination" type="button">Preview destination</button>
+            <button class="travel-tool-button" id="pin-keep-coordinates" type="button">Keep these coordinates</button>
+            <button class="travel-tool-button" id="pin-adjust-location" type="button">Adjust on globe</button>
+            <button class="auth-submit" id="pin-confirm-button" type="submit">Drop Pin Here</button>
+          </div>
         </form>
       </div>
     </section>
@@ -854,6 +890,15 @@
           </div>
         </header>
         <div class="profile-modal-body">
+          <section class="reminder-settings" aria-labelledby="reminder-settings-title">
+            <h3 class="reminder-settings-title" id="reminder-settings-title">A little nudge for your next adventure</h3>
+            <p class="reminder-settings-copy">Get an occasional browser reminder when your travel plans have been waiting for a while.</p>
+            <div class="reminder-settings-actions">
+              <button class="travel-tool-button" id="reminder-toggle" type="button" aria-pressed="false">Enable travel reminders</button>
+              <button class="travel-tool-button" id="reminder-test-button" type="button">Test Reminder</button>
+            </div>
+            <p class="reminder-settings-status" id="reminder-settings-status" role="status" aria-live="polite"></p>
+          </section>
           <div class="profile-stats" aria-label="Travel statistics">
             <div class="profile-stat"><span class="profile-stat-value" id="profile-visited-count">0</span><span class="profile-stat-label">Visited places<br />cities &amp; countries</span></div>
             <div class="profile-stat"><span class="profile-stat-value" id="profile-wishlist-count">0</span><span class="profile-stat-label">Wishlist destinations</span></div>
@@ -868,6 +913,16 @@
         </div>
       </div>
     </section>
+    <aside class="travel-reminder-nudge" id="travel-reminder-nudge" aria-label="Travel reminder" aria-live="polite" hidden>
+      <div class="reminder-nudge-heading">
+        <p class="reminder-nudge-kicker">Your next adventure is calling</p>
+        <button class="reminder-nudge-close" id="reminder-nudge-close" type="button" aria-label="Dismiss travel reminder">×</button>
+      </div>
+      <p class="reminder-nudge-message" id="reminder-nudge-message"></p>
+      <div class="reminder-nudge-actions">
+        <button class="travel-tool-button" id="reminder-explore-button" type="button"><span class="travel-tool-icon" aria-hidden="true">✦</span><span>Explore Now</span></button>
+      </div>
+    </aside>
     <section class="travel-modal collection-modal" id="visited-places-modal" role="dialog" aria-modal="true" aria-labelledby="visited-modal-title" hidden>
       <div class="travel-modal-card collection-modal-card">
         <header class="collection-modal-header">
@@ -902,7 +957,8 @@
         </header>
         <div class="collection-modal-body">
           <label class="mini-field" for="wishlist-modal-input">Add a destination
-            <input id="wishlist-modal-input" type="text" placeholder="Somewhere on your mind…" />
+            <input id="wishlist-modal-input" type="text" placeholder="Somewhere on your mind…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wishlist-modal-suggestions" autocomplete="off" />
+            <div class="wishlist-suggestions" id="wishlist-modal-suggestions" role="listbox" hidden></div>
           </label>
           <div class="collection-modal-actions">
             <button class="primary-button" id="wishlist-modal-add" type="button">＋ Add to wishlist</button>
@@ -1041,6 +1097,176 @@ let activeProfile=null;
 let travelSceneReady=false;
 let selectedAvatar="🧭";
 let voiceRecognition=null;
+const reminderInactivityMs=24*60*60*1000;
+
+function getReminderStorageKey(key){
+  if(!activeProfile?.email)throw new Error("Sign in to manage travel reminders.");
+  return `${key}:${encodeURIComponent(activeProfile.email)}`;
+}
+
+function recordReminderActivity(){
+  if(!activeProfile)return;
+  try{
+    localStorage.setItem(getReminderStorageKey("elsewhere.lastActiveTimestamp.v1"),String(Date.now()));
+  }catch(error){
+    console.error("Unable to save travel activity timestamp:",error);
+  }
+}
+
+function getReminderMessage(){
+  const wishlist=normalizeWishlist(activeProfile?.wishlist);
+  if(wishlist.length){
+    return `Still dreaming about ${wishlist[0].name}? Don’t let those travel plans gather dust — your next discovery is waiting in Elsewhere.`;
+  }
+  const bio=String(activeProfile?.travelBio||"").trim();
+  if(bio){
+    const travelStyle=bio.length>100?`${bio.slice(0,97).trimEnd()}…`:bio;
+    return `Your travel style is ready for its next chapter: “${travelStyle}” Where shall we explore next?`;
+  }
+  return "Your globe misses you! Ready to pin your next adventure in Elsewhere?";
+}
+
+function showReminderNudge(){
+  if(!activeProfile)return;
+  document.getElementById("reminder-nudge-message").textContent=getReminderMessage();
+  document.getElementById("travel-reminder-nudge").hidden=false;
+}
+
+function sendBrowserReminder(){
+  if(typeof window.Notification==="undefined"||window.Notification.permission!=="granted")return false;
+  try{
+    const notification=new window.Notification("Elsewhere misses you!",{body:getReminderMessage()});
+    notification.addEventListener("click",()=>{
+      window.focus();
+      notification.close();
+    });
+    return true;
+  }catch(error){
+    console.error("Unable to show browser travel reminder:",error);
+    return false;
+  }
+}
+
+function startReminderSession(){
+  if(!activeProfile)return;
+  let lastActiveTimestamp=null;
+  let remindersEnabled=false;
+  try{
+    const storedTimestamp=localStorage.getItem(getReminderStorageKey("elsewhere.lastActiveTimestamp.v1"));
+    const parsedTimestamp=Number(storedTimestamp);
+    if(storedTimestamp!==null&&storedTimestamp.trim()!==""&&Number.isFinite(parsedTimestamp))lastActiveTimestamp=parsedTimestamp;
+  }catch(error){
+    console.error("Unable to read travel activity timestamp:",error);
+  }
+  try{
+    remindersEnabled=localStorage.getItem(getReminderStorageKey("elsewhere.travelReminders.v1"))==="true";
+  }catch(error){
+    console.error("Unable to read travel reminder preference:",error);
+  }
+  recordReminderActivity();
+  if(lastActiveTimestamp!==null&&Date.now()-lastActiveTimestamp>reminderInactivityMs){
+    showReminderNudge();
+    if(remindersEnabled)sendBrowserReminder();
+  }
+}
+
+function renderReminderSettings(){
+  const toggle=document.getElementById("reminder-toggle");
+  const status=document.getElementById("reminder-settings-status");
+  if(typeof window.Notification==="undefined"){
+    toggle.disabled=true;
+    toggle.setAttribute("aria-pressed","false");
+    toggle.textContent="Browser reminders unavailable";
+    status.textContent="This browser does not support notifications. The in-app travel nudge will still appear after a break.";
+    return;
+  }
+  let enabled=false;
+  let preferenceReadFailed=false;
+  try{
+    enabled=localStorage.getItem(getReminderStorageKey("elsewhere.travelReminders.v1"))==="true";
+  }catch(error){
+    console.error("Unable to read travel reminder preference:",error);
+    status.textContent="Unable to load your travel reminder preference.";
+    preferenceReadFailed=true;
+  }
+  const permission=window.Notification.permission;
+  toggle.disabled=preferenceReadFailed||(permission==="denied"&&!enabled);
+  toggle.setAttribute("aria-pressed",String(enabled));
+  toggle.textContent=enabled?"Travel reminders on":"Enable travel reminders";
+  if(preferenceReadFailed){
+    return;
+  }else if(permission==="denied"){
+    status.textContent="Notifications are blocked in your browser settings. In-app travel nudges will still appear after a break.";
+  }else if(enabled){
+    status.textContent="You’ll get a browser reminder when you return after a day away.";
+  }else{
+    status.textContent="Notifications are off. You can still preview a reminder or see an in-app nudge after a break.";
+  }
+}
+
+document.getElementById("reminder-toggle").addEventListener("click",async event=>{
+  const toggle=event.currentTarget;
+  const status=document.getElementById("reminder-settings-status");
+  const currentlyEnabled=toggle.getAttribute("aria-pressed")==="true";
+  try{
+    if(currentlyEnabled){
+      localStorage.setItem(getReminderStorageKey("elsewhere.travelReminders.v1"),"false");
+      renderReminderSettings();
+      status.textContent="Travel reminders are off.";
+      return;
+    }
+    if(typeof window.Notification==="undefined"){
+      status.textContent="Browser notifications are not supported here. In-app nudges remain available.";
+      renderReminderSettings();
+      return;
+    }
+    const permission=window.Notification.permission==="granted"
+      ? "granted"
+      : await window.Notification.requestPermission();
+    if(permission!=="granted"){
+      renderReminderSettings();
+      status.textContent=permission==="denied"
+        ?"Notifications were blocked. You can allow them in your browser settings."
+        :"Notification permission was not granted.";
+      return;
+    }
+    localStorage.setItem(getReminderStorageKey("elsewhere.travelReminders.v1"),"true");
+    renderReminderSettings();
+    status.textContent="Travel reminders are on. We’ll save a seat for your next adventure.";
+  }catch(error){
+    console.error("Unable to update travel reminder settings:",error);
+    status.textContent=`Unable to update travel reminders: ${error.message}`;
+  }
+});
+
+document.getElementById("reminder-test-button").addEventListener("click",async()=>{
+  if(typeof window.Notification!=="undefined"&&window.Notification.permission==="default"){
+    try{
+      await window.Notification.requestPermission();
+    }catch(error){
+      console.error("Unable to request notification permission for the test reminder:",error);
+    }
+  }
+  const sent=sendBrowserReminder();
+  showReminderNudge();
+  document.getElementById("reminder-settings-status").textContent=sent
+    ?"Test reminder sent. Your in-app preview is ready too."
+    :"Browser notifications aren’t enabled, so here’s your in-app reminder preview.";
+});
+document.getElementById("reminder-nudge-close").addEventListener("click",()=>{
+  document.getElementById("travel-reminder-nudge").hidden=true;
+});
+document.getElementById("reminder-explore-button").addEventListener("click",()=>{
+  document.getElementById("travel-reminder-nudge").hidden=true;
+  const destination=normalizeWishlist(activeProfile?.wishlist)[0]?.name;
+  const searchInput=document.getElementById("location-search");
+  if(destination){
+    searchInput.value=destination;
+    document.getElementById("location-search-form").requestSubmit();
+  }else{
+    searchInput.focus();
+  }
+});
 
 function readAccounts(){
   const stored=localStorage.getItem(accountStorageKey);
@@ -1088,6 +1314,7 @@ function setAuthMode(mode){
 
 function showAuth(mode="login",message=""){
   activeProfile=null;
+  document.getElementById("travel-reminder-nudge").hidden=true;
   document.body.classList.add("auth-locked");
   authScreen.hidden=false;
   userProfile.hidden=true;
@@ -1130,13 +1357,19 @@ function normalizeWishlist(items=[]){
       notes:String(item.notes||"").trim(),
       date:String(item.date||""),
       activities:Array.isArray(item.activities)?item.activities.map(value=>String(value).trim()).filter(Boolean):[],
-      latitude:Number.isFinite(Number(item.latitude))?Number(item.latitude):null,
-      longitude:Number.isFinite(Number(item.longitude))?Number(item.longitude):null,
+      country:String(item.country||"").trim(),
+      admin1:String(item.admin1||"").trim(),
+      displayName:String(item.displayName||"").trim(),
+      kind:String(item.kind||"city"),
+      feature_code:String(item.feature_code||""),
+      latitude:item.latitude!==null&&item.latitude!==undefined&&Number.isFinite(Number(item.latitude))&&Number(item.latitude)>=-90&&Number(item.latitude)<=90?Number(item.latitude):null,
+      longitude:item.longitude!==null&&item.longitude!==undefined&&Number.isFinite(Number(item.longitude))&&Number(item.longitude)>=-180&&Number(item.longitude)<=180?Number(item.longitude):null,
+      angularSpan:Number.isFinite(Number(item.angularSpan))?Number(item.angularSpan):0,
       createdAt:Number(item.createdAt)||Date.now()+index
     }))
     .filter(item=>{
       if(!item.name)return false;
-      const key=normalizePlaceName(item.name)||item.id;
+      const key=`${normalizePlaceName(item.name)||item.id}|${normalizePlaceName(item.country)}`;
       if(seenItems.has(key))return false;
       seenItems.add(key);
       return true;
@@ -1249,6 +1482,7 @@ function initializeAccountUi(){
     const profile=accounts.find(account=>account.email===sessionEmail);
     if(profile&&typeof profile.username==="string"&&typeof profile.avatar==="string"){
       setAuthenticated(profile);
+      startReminderSession();
       return;
     }
     if(sessionEmail)localStorage.removeItem(accountSessionKey);
@@ -1358,6 +1592,7 @@ loginForm.addEventListener("submit",async event=>{
     localStorage.setItem(accountSessionKey,account.email);
     document.getElementById("login-password").value="";
     setAuthenticated(account);
+    startReminderSession();
   }catch(error){
     console.error("Unable to sign in:",error);
     authStatus.textContent=`Unable to sign in: ${error.message}`;
@@ -1445,6 +1680,7 @@ signupForm.addEventListener("submit",async event=>{
     voiceBioStatus.textContent="";
     resetAvatarSelection();
     setAuthenticated(account);
+    startReminderSession();
   }catch(error){
     console.error("Unable to create account:",error);
     authStatus.textContent=`Unable to create account: ${error.message}`;
@@ -1476,6 +1712,8 @@ const loading=document.getElementById("loading");
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x070b11);
 const travelPinGroup=new THREE.Group();
 scene.add(travelPinGroup);
+const pinPreviewGroup=new THREE.Group();
+scene.add(pinPreviewGroup);
 const recapRouteGroup=new THREE.Group();
 scene.add(recapRouteGroup);
 const recapPathSegments=[];
@@ -1498,12 +1736,18 @@ const countryTooltipLabel=document.getElementById("country-tooltip-label");
 const countryTooltipName=document.getElementById("country-tooltip-name");
 let countryFeatures=null;
 let countryBoundaryError=null;
+const unwrappedCountryRingCache=new WeakMap();
 let pointerPosition=null;
 let hoveredCountry=null;
 let pointerDown=null;
 let pointerDragged=false;
 let pinDropMode=false;
 let pendingPinCoordinates=null;
+let pinSuggestedName="";
+let pinUsesTypedLocation=false;
+let pinCoordinatesFromSearch=false;
+let pinResolvedQuery="";
+let pinGeocodeRequest=0;
 let recapSlideIndex=0;
 let recapVisible=false;
 let recapStartedAt=0;
@@ -1526,32 +1770,162 @@ function hideCountryTooltip(){
   renderer.domElement.style.cursor=pinDropMode?"crosshair":"";
 }
 
+function normalizeLongitudeDelta(longitude){
+  return ((longitude+180)%360+360)%360-180;
+}
+
+function getUnwrappedRing(ring){
+  if(!ring?.length)return null;
+  let prepared=unwrappedCountryRingCache.get(ring);
+  if(prepared)return prepared;
+  const points=[];
+  let previousLongitude=null;
+  let minLongitude=Infinity;
+  let maxLongitude=-Infinity;
+  let minLatitude=Infinity;
+  let maxLatitude=-Infinity;
+  let longitudeTotal=0;
+  for(const [longitude,latitude] of ring){
+    const unwrappedLongitude=previousLongitude===null
+      ?longitude
+      :previousLongitude+normalizeLongitudeDelta(longitude-previousLongitude);
+    points.push([unwrappedLongitude,latitude]);
+    minLongitude=Math.min(minLongitude,unwrappedLongitude);
+    maxLongitude=Math.max(maxLongitude,unwrappedLongitude);
+    minLatitude=Math.min(minLatitude,latitude);
+    maxLatitude=Math.max(maxLatitude,latitude);
+    longitudeTotal+=unwrappedLongitude;
+    previousLongitude=unwrappedLongitude;
+  }
+  prepared={
+    points,
+    minLongitude,
+    maxLongitude,
+    minLatitude,
+    maxLatitude,
+    centerLongitude:longitudeTotal/points.length
+  };
+  unwrappedCountryRingCache.set(ring,prepared);
+  return prepared;
+}
+
+function alignRingToLongitude(longitude,ring){
+  const prepared=getUnwrappedRing(ring);
+  if(!prepared)return null;
+  const offset=360*Math.round((longitude-prepared.centerLongitude)/360);
+  return {
+    points:prepared.points,
+    minLongitude:prepared.minLongitude+offset,
+    maxLongitude:prepared.maxLongitude+offset,
+    minLatitude:prepared.minLatitude,
+    maxLatitude:prepared.maxLatitude,
+    offset
+  };
+}
+
 function pointInRing(longitude,latitude,ring){
+  if(!ring?.length)return false;
+  const prepared=alignRingToLongitude(longitude,ring);
+  if(!prepared)return false;
+  if(longitude<prepared.minLongitude||longitude>prepared.maxLongitude
+    ||latitude<prepared.minLatitude||latitude>prepared.maxLatitude)return false;
   let inside=false;
-  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-    const [rawXi,yi]=ring[i];
-    const [rawXj,yj]=ring[j];
-    let xi=rawXi,xj=rawXj;
-    while(xi-longitude>180)xi-=360;
-    while(xi-longitude< -180)xi+=360;
-    while(xj-longitude>180)xj-=360;
-    while(xj-longitude< -180)xj+=360;
+  for(let i=0,j=prepared.points.length-1;i<prepared.points.length;j=i++){
+    const [rawXi,yi]=prepared.points[i];
+    const [rawXj,yj]=prepared.points[j];
+    const xi=rawXi+prepared.offset;
+    const xj=rawXj+prepared.offset;
     if((yi>latitude)!==(yj>latitude)&&longitude<(xj-xi)*(latitude-yi)/(yj-yi)+xi)inside=!inside;
   }
   return inside;
 }
 
-function pointInCountry(longitude,latitude,geometry){
+function isNearRingBoundary(longitude,latitude,ring,tolerance){
+  if(!ring?.length)return false;
+  const prepared=alignRingToLongitude(longitude,ring);
+  if(!prepared)return false;
+  if(longitude<prepared.minLongitude-tolerance||longitude>prepared.maxLongitude+tolerance
+    ||latitude<prepared.minLatitude-tolerance||latitude>prepared.maxLatitude+tolerance)return false;
+  const longitudeScale=Math.max(.01,Math.cos(THREE.MathUtils.degToRad(latitude)));
+  const toleranceSquared=tolerance*tolerance;
+  for(let i=0,j=prepared.points.length-1;i<prepared.points.length;j=i++){
+    const [rawStartLongitude,startLatitude]=prepared.points[j];
+    const [rawEndLongitude,endLatitude]=prepared.points[i];
+    const startX=(rawStartLongitude+prepared.offset-longitude)*longitudeScale;
+    const endX=(rawEndLongitude+prepared.offset-longitude)*longitudeScale;
+    const startY=startLatitude-latitude;
+    const endY=endLatitude-latitude;
+    const segmentX=endX-startX;
+    const segmentY=endY-startY;
+    const segmentLengthSquared=segmentX*segmentX+segmentY*segmentY;
+    const projection=segmentLengthSquared
+      ?Math.max(0,Math.min(1,-(startX*segmentX+startY*segmentY)/segmentLengthSquared))
+      :0;
+    const distanceX=startX+projection*segmentX;
+    const distanceY=startY+projection*segmentY;
+    if(distanceX*distanceX+distanceY*distanceY<=toleranceSquared)return true;
+  }
+  return false;
+}
+
+function pointInCountry(longitude,latitude,geometry,coastalTolerance=0){
   const polygons=geometry.type==="Polygon"?[geometry.coordinates]:geometry.type==="MultiPolygon"?geometry.coordinates:[];
-  return polygons.some(rings=>pointInRing(longitude,latitude,rings[0])&&!rings.slice(1).some(ring=>pointInRing(longitude,latitude,ring)));
+  return polygons.some(rings=>{
+    const insideOuter=pointInRing(longitude,latitude,rings[0]);
+    if(insideOuter&&!rings.slice(1).some(ring=>pointInRing(longitude,latitude,ring)))return true;
+    return !insideOuter&&coastalTolerance>0&&isNearRingBoundary(longitude,latitude,rings[0],coastalTolerance);
+  });
 }
 
 function getCountryAt(intersection){
   if(!countryFeatures||!intersection.uv)return null;
   const longitude=intersection.uv.x*360-180;
-  const latitude=90-intersection.uv.y*180;
-  const feature=countryFeatures.find(country=>country.geometry&&pointInCountry(longitude,latitude,country.geometry));
-  return feature?.properties?.ADMIN||feature?.properties?.name||null;
+  const latitude=intersection.uv.y*180-90;
+  const feature=countryFeatures.find(country=>country.geometry&&pointInCountry(longitude,latitude,country.geometry,.025));
+  const properties=feature?.properties;
+  return properties?.GEOUNIT||properties?.NAME_EN||properties?.NAME||properties?.ADMIN||properties?.name||null;
+}
+
+const oceanSeaZones=[
+  {name:"North Sea",minLatitude:51,maxLatitude:62,minLongitude:-4,maxLongitude:10,type:"SEA"},
+  {name:"Baltic Sea",minLatitude:53,maxLatitude:66,minLongitude:9,maxLongitude:31,type:"SEA"},
+  {name:"Black Sea",minLatitude:40,maxLatitude:47,minLongitude:27,maxLongitude:42,type:"SEA"},
+  {name:"Caspian Sea",minLatitude:36,maxLatitude:48,minLongitude:46,maxLongitude:55,type:"SEA"},
+  {name:"Aegean Sea",minLatitude:35,maxLatitude:41,minLongitude:23,maxLongitude:29,type:"SEA"},
+  {name:"Adriatic Sea",minLatitude:39,maxLatitude:46,minLongitude:12,maxLongitude:20,type:"SEA"},
+  {name:"Persian Gulf",minLatitude:24,maxLatitude:30,minLongitude:48,maxLongitude:57,type:"SEA"},
+  {name:"Red Sea",minLatitude:12,maxLatitude:30,minLongitude:32,maxLongitude:44,type:"SEA"},
+  {name:"Gulf of Mexico",minLatitude:18,maxLatitude:31,minLongitude:-98,maxLongitude:-80,type:"SEA"},
+  {name:"Caribbean Sea",minLatitude:9,maxLatitude:25,minLongitude:-90,maxLongitude:-58,type:"SEA"},
+  {name:"Gulf of California",minLatitude:22,maxLatitude:33,minLongitude:-115,maxLongitude:-106,type:"SEA"},
+  {name:"Bering Sea",minLatitude:50,maxLatitude:67,minLongitude:160,maxLongitude:-160,type:"SEA"},
+  {name:"Barents Sea",minLatitude:68,maxLatitude:82,minLongitude:20,maxLongitude:60,type:"SEA"},
+  {name:"Norwegian Sea",minLatitude:55,maxLatitude:72,minLongitude:-5,maxLongitude:20,type:"SEA"},
+  {name:"Sea of Japan",minLatitude:33,maxLatitude:52,minLongitude:128,maxLongitude:142,type:"SEA"},
+  {name:"Philippine Sea",minLatitude:5,maxLatitude:35,minLongitude:121,maxLongitude:150,type:"SEA"},
+  {name:"Arabian Sea",minLatitude:0,maxLatitude:25,minLongitude:44,maxLongitude:80,type:"SEA"},
+  {name:"South China Sea",minLatitude:-5,maxLatitude:25,minLongitude:99,maxLongitude:121,type:"SEA"},
+  {name:"Andaman Sea",minLatitude:5,maxLatitude:20,minLongitude:92,maxLongitude:100,type:"SEA"},
+  {name:"Coral Sea",minLatitude:-25,maxLatitude:-5,minLongitude:142,maxLongitude:170,type:"SEA"},
+  {name:"Tasman Sea",minLatitude:-48,maxLatitude:-25,minLongitude:147,maxLongitude:180,type:"SEA"},
+  {name:"Mediterranean Sea",minLatitude:30,maxLatitude:46,minLongitude:-6,maxLongitude:37,type:"SEA"}
+];
+
+function getOceanOrSeaAt(longitude,latitude){
+  if(latitude>66.5)return {name:"Arctic Ocean",type:"OCEAN"};
+  if(latitude< -60)return {name:"Southern Ocean",type:"OCEAN"};
+  const sea=oceanSeaZones.find(item=>{
+    const longitudeMatches=item.minLongitude<=item.maxLongitude
+      ?longitude>=item.minLongitude&&longitude<=item.maxLongitude
+      :longitude>=item.minLongitude||longitude<=item.maxLongitude;
+    return latitude>=item.minLatitude&&latitude<=item.maxLatitude&&longitudeMatches;
+  });
+  if(sea)return sea;
+  if(longitude>=20&&longitude<120)return {name:"Indian Ocean",type:"OCEAN"};
+  if(longitude>=120||longitude< -70){
+    return {name:latitude>=0?"North Pacific Ocean":"South Pacific Ocean",type:"OCEAN"};
+  }
+  return {name:latitude>=0?"North Atlantic Ocean":"South Atlantic Ocean",type:"OCEAN"};
 }
 
 function getGlobeIntersection(position){
@@ -1584,7 +1958,10 @@ function updateCountryHover(position=pointerPosition){
     renderer.domElement.style.cursor="";
     showCountryTooltip(position,"MAP DATA","Loading country boundaries…");
   }else{
-    hideCountryTooltip();
+    hoveredCountry=null;
+    renderer.domElement.style.cursor=pinDropMode?"crosshair":"";
+    const body=getOceanOrSeaAt(intersection.uv.x*360-180,intersection.uv.y*180-90);
+    showCountryTooltip(position,body.type,body.name);
   }
 }
 
@@ -1605,6 +1982,7 @@ renderer.domElement.addEventListener("pointerup",()=>{pointerDown=null;});
 renderer.domElement.addEventListener("pointercancel",()=>{pointerDown=null;pointerDragged=false;});
 renderer.domElement.addEventListener("click",event=>{
   if(pointerDragged)return;
+  recordReminderActivity();
   pointerPosition={x:event.clientX,y:event.clientY};
   if(pinDropMode){
     if(!activeProfile){
@@ -1618,7 +1996,7 @@ renderer.domElement.addEventListener("click",event=>{
       return;
     }
     const longitude=intersection.uv.x*360-180;
-    const latitude=90-intersection.uv.y*180;
+    const latitude=intersection.uv.y*180-90;
     hideCountryTooltip();
     openPinDialog({latitude,longitude,country:getCountryAt(intersection)});
     return;
@@ -1631,7 +2009,7 @@ renderer.domElement.addEventListener("click",event=>{
   selectDestination({name:country,kind:"country"});
 });
 controls.addEventListener("change",()=>updateCountryHover());
-const countryDataPromise=fetch("https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson")
+const countryDataPromise=fetch("https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries.geojson")
   .then(response=>{
     if(!response.ok)throw new Error(`Country data request failed: ${response.status}`);
     return response.json();
@@ -2018,6 +2396,7 @@ function flyToCoordinates(latitude,longitude,angularSpan=0,{lockFocus=true}={}){
 }
 
 controls.addEventListener("start",()=>{
+  recordReminderActivity();
   locationRequest++;
   cameraFocusLocked=false;
   if(recapVisible)recapCameraTourToken++;
@@ -2263,6 +2642,36 @@ function renderTravelPins(){
   }
 }
 
+function setPinPreview(location){
+  clearTravelGroup(pinPreviewGroup);
+  const position=getGlobePosition(location.latitude,location.longitude,1.035);
+  const halo=new THREE.Mesh(
+    new THREE.SphereGeometry(.035,20,20),
+    new THREE.MeshBasicMaterial({color:0xffd782,transparent:true,opacity:.5,depthWrite:false})
+  );
+  halo.position.copy(position);
+  const center=new THREE.Mesh(
+    new THREE.SphereGeometry(.016,20,20),
+    new THREE.MeshBasicMaterial({color:0xfff1c7,depthWrite:false})
+  );
+  center.position.copy(position);
+  pinPreviewGroup.add(halo,center);
+}
+
+function updatePinCoordinatesLabel(location,label=""){
+  document.getElementById("pin-coordinates").textContent=
+    `${location.latitude.toFixed(5)}, ${location.longitude.toFixed(5)}${label?` · ${label}`:""}`;
+}
+
+function updatePinConfirmButton(){
+  const confirmButton=document.getElementById("pin-confirm-button");
+  confirmButton.textContent=pinUsesTypedLocation&&!pinCoordinatesFromSearch
+    ?"Find & Preview"
+    :"Drop Pin Here";
+  document.getElementById("pin-preview-destination").disabled=!pinUsesTypedLocation;
+  confirmButton.disabled=false;
+}
+
 function setPinDropMode(enabled){
   pinDropMode=Boolean(enabled)&&Boolean(activeProfile);
   const button=document.getElementById("drop-pin-button");
@@ -2278,41 +2687,100 @@ function openPinDialog(location){
   closeTravelRecap();
   closeProfileModal();
   closeWishlistPlanner();
-  pendingPinCoordinates=location;
+  pendingPinCoordinates={latitude:Number(location.latitude),longitude:Number(location.longitude),country:location.country||""};
   setPinDropMode(false);
   const nearSelected=selectedDestination
     &&distanceBetween(selectedDestination,location)<30000;
-  document.getElementById("pin-name-input").value=nearSelected
+  const initialName=nearSelected
     ?selectedDestination.displayName||selectedDestination.name
     :location.country||"";
-  document.getElementById("pin-coordinates").textContent=`${location.latitude.toFixed(3)}, ${location.longitude.toFixed(3)}${location.country?` · ${location.country}`:""}`;
-  document.getElementById("pin-dialog-status").textContent="";
+  const nameInput=document.getElementById("pin-name-input");
+  nameInput.value=initialName;
+  pinSuggestedName=initialName;
+  pinUsesTypedLocation=false;
+  pinCoordinatesFromSearch=false;
+  pinResolvedQuery="";
+  const request=++pinGeocodeRequest;
+  setPinPreview(pendingPinCoordinates);
+  updatePinCoordinatesLabel(pendingPinCoordinates,"Dropped spot");
+  document.getElementById("pin-dialog-status").textContent="Looking up this spot…";
+  updatePinConfirmButton();
   const dialog=document.getElementById("pin-dialog");
   dialog.hidden=false;
-  document.getElementById("pin-name-input").focus();
+  nameInput.focus();
+  reverseGeocodePinName(pendingPinCoordinates).then(label=>{
+    if(request!==pinGeocodeRequest||!label||pinUsesTypedLocation||nameInput.value!==initialName)return;
+    nameInput.value=label;
+    pinSuggestedName=label;
+    updatePinCoordinatesLabel(pendingPinCoordinates,`Dropped spot · ${label}`);
+    document.getElementById("pin-dialog-status").textContent="Spot found. Edit the name if you like, then drop your pin here.";
+    updatePinConfirmButton();
+  }).catch(error=>{
+    if(request!==pinGeocodeRequest)return;
+    console.warn("Unable to look up the dropped pin name:",error);
+    document.getElementById("pin-dialog-status").textContent="Couldn’t look up this spot. Add a name or keep the suggested location.";
+  });
 }
 
 function closePinDialog(){
   const dialog=document.getElementById("pin-dialog");
   if(dialog)dialog.hidden=true;
   pendingPinCoordinates=null;
+  pinGeocodeRequest++;
+  pinSuggestedName="";
+  pinUsesTypedLocation=false;
+  pinCoordinatesFromSearch=false;
+  pinResolvedQuery="";
+  clearTravelGroup(pinPreviewGroup);
   pointerDown=null;
   pointerDragged=false;
   renderer.domElement.style.cursor=pinDropMode?"crosshair":"";
 }
 
-async function resolvePinLocation(placeName, fallbackLocation=null){
-  const typedName=String(placeName||"").trim();
-  if(!typedName && fallbackLocation)return fallbackLocation;
-  const fallback= fallbackLocation && Number.isFinite(fallbackLocation.latitude) && Number.isFinite(fallbackLocation.longitude)
-    ?fallbackLocation
-    :null;
-  if(!typedName)return fallback;
-  const geocoded=await geocodePlaceName(typedName);
-  if(geocoded && Number.isFinite(geocoded.latitude) && Number.isFinite(geocoded.longitude)){
-    return {latitude:Number(geocoded.latitude), longitude:Number(geocoded.longitude), country: geocoded.name || fallback?.country || ""};
+async function previewTypedPinLocation(){
+  const nameInput=document.getElementById("pin-name-input");
+  const query=nameInput.value.trim();
+  const status=document.getElementById("pin-dialog-status");
+  if(!query){
+    status.textContent="Enter a destination name to find it on the globe.";
+    return false;
   }
-  return fallback || {latitude:0, longitude:0, country:""};
+  const request=++pinGeocodeRequest;
+  const previewButton=document.getElementById("pin-preview-destination");
+  const confirmButton=document.getElementById("pin-confirm-button");
+  previewButton.disabled=true;
+  confirmButton.disabled=true;
+  status.textContent=`Finding ${query}…`;
+  try{
+    const location=await geocodePlaceName(query);
+    if(request!==pinGeocodeRequest||nameInput.value.trim()!==query)return false;
+    if(!location||!Number.isFinite(location.latitude)||!Number.isFinite(location.longitude)){
+      status.textContent=`Couldn’t find “${query}”. Try a city and country, or edit the name.`;
+      return false;
+    }
+    pendingPinCoordinates={
+      latitude:location.latitude,
+      longitude:location.longitude,
+      country:location.name||""
+    };
+    pinUsesTypedLocation=true;
+    pinCoordinatesFromSearch=true;
+    pinResolvedQuery=query;
+    setPinPreview(pendingPinCoordinates);
+    updatePinCoordinatesLabel(pendingPinCoordinates,`Preview · ${query}`);
+    status.textContent=`Preview moved to ${query}. Edit the label or drop the pin here.`;
+    return true;
+  }catch(error){
+    console.error("Unable to find the typed pin destination:",error);
+    status.textContent=`Could not find this destination: ${error.message}`;
+    return false;
+  }finally{
+    if(request===pinGeocodeRequest){
+      previewButton.disabled=!pinUsesTypedLocation;
+      confirmButton.disabled=false;
+      updatePinConfirmButton();
+    }
+  }
 }
 
 function getLocalPinHighlights(pin){
@@ -2766,10 +3234,10 @@ function renderWishlistModal(){
     open.type="button";
     open.className="travel-list-main";
     open.dataset.editPlan=destination.id;
-    open.setAttribute("aria-label",`Plan trip to ${destination.name}`);
+    open.setAttribute("aria-label",`Explore and plan a trip to ${destination.displayName||destination.name}`);
     const name=document.createElement("span");
     name.className="travel-list-name";
-    name.textContent=destination.name;
+    name.textContent=destination.displayName||destination.name;
     const meta=document.createElement("span");
     meta.className="travel-list-meta";
     meta.textContent=destination.date
@@ -2856,6 +3324,13 @@ document.getElementById("drop-pin-button").addEventListener("click",()=>{
     showAuth("login","Sign in to save travel pins.");
     return;
   }
+  if(pinDropMode&&pendingPinCoordinates){
+    setPinDropMode(false);
+    document.getElementById("pin-dialog").hidden=false;
+    document.getElementById("pin-mode-status").hidden=true;
+    document.getElementById("pin-name-input").focus();
+    return;
+  }
   setPinDropMode(!pinDropMode);
 });
 document.getElementById("visited-shortcut").addEventListener("click",openVisitedPlacesModal);
@@ -2884,9 +3359,9 @@ document.getElementById("visited-modal-list").addEventListener("click",event=>{
   if(pin)flyToCoordinates(pin.latitude,pin.longitude,Math.max(18,Math.min(48,Math.abs(pin.latitude)+Math.abs(pin.longitude)*.14)));
 });
 document.getElementById("wishlist-modal-add").addEventListener("click",()=>{
-  addWishlistEntry(document.getElementById("wishlist-modal-input").value,"wishlist-modal-status");
+  addWishlistEntry("wishlist-modal-status",wishlistAutocomplete.get("wishlist-modal-input")?.selected);
 });
-document.getElementById("wishlist-modal-list").addEventListener("click",event=>{
+document.getElementById("wishlist-modal-list").addEventListener("click",async event=>{
   const remove=event.target.closest("[data-remove-wishlist]");
   if(remove){
     removeWishlistEntry(remove.dataset.removeWishlist);
@@ -2896,11 +3371,14 @@ document.getElementById("wishlist-modal-list").addEventListener("click",event=>{
   const open=event.target.closest("[data-edit-plan]");
   const item=open&&getWishlistItems().find(destination=>destination.id===open.dataset.editPlan);
   if(!item)return;
-  document.getElementById("wishlist-modal-editor").dataset.planId=item.id;
-  document.getElementById("wishlist-modal-plan-title").textContent=`Plan ${item.name}`;
-  document.getElementById("wishlist-modal-date").value=item.date||"";
-  document.getElementById("wishlist-modal-notes").value=item.notes||"";
-  document.getElementById("wishlist-modal-activities").value=(item.activities||[]).join("\n");
+  const resolved=await resolveWishlistCoordinates(item,"wishlist-modal-status");
+  if(!resolved)return;
+  flyToWishlistDestination(resolved);
+  document.getElementById("wishlist-modal-editor").dataset.planId=resolved.id;
+  document.getElementById("wishlist-modal-plan-title").textContent=`Plan ${resolved.displayName||resolved.name}`;
+  document.getElementById("wishlist-modal-date").value=resolved.date||"";
+  document.getElementById("wishlist-modal-notes").value=resolved.notes||"";
+  document.getElementById("wishlist-modal-activities").value=(resolved.activities||[]).join("\n");
   document.getElementById("wishlist-modal-editor").hidden=false;
   document.getElementById("wishlist-modal-date").focus();
 });
@@ -2946,6 +3424,35 @@ document.getElementById("pin-dialog-close").addEventListener("click",closePinDia
 document.getElementById("pin-dialog").addEventListener("click",event=>{
   if(event.target.id==="pin-dialog")closePinDialog();
 });
+document.getElementById("pin-name-input").addEventListener("input",event=>{
+  pinGeocodeRequest++;
+  const name=event.currentTarget.value.trim();
+  if(pinCoordinatesFromSearch&&name!==pinResolvedQuery)pinCoordinatesFromSearch=false;
+  pinUsesTypedLocation=name!==pinSuggestedName;
+  document.getElementById("pin-preview-destination").disabled=!pinUsesTypedLocation;
+  document.getElementById("pin-dialog-status").textContent=pinUsesTypedLocation
+    ?"Preview this destination to move the pin, or adjust the pin on the globe."
+    :"";
+  document.getElementById("pin-confirm-button").disabled=false;
+  updatePinConfirmButton();
+});
+document.getElementById("pin-preview-destination").addEventListener("click",()=>{
+  if(document.getElementById("pin-name-input").value.trim())previewTypedPinLocation();
+});
+document.getElementById("pin-keep-coordinates").addEventListener("click",()=>{
+  pinGeocodeRequest++;
+  pinUsesTypedLocation=false;
+  pinCoordinatesFromSearch=true;
+  pinResolvedQuery=document.getElementById("pin-name-input").value.trim();
+  document.getElementById("pin-dialog-status").textContent="Keeping this exact spot. Your label can be anything you like.";
+  updatePinConfirmButton();
+});
+document.getElementById("pin-adjust-location").addEventListener("click",()=>{
+  document.getElementById("pin-dialog").hidden=true;
+  setPinDropMode(true);
+  document.getElementById("pin-mode-status").textContent="Click the globe to adjust your pin, or cancel to keep its current spot.";
+  document.getElementById("pin-mode-status").hidden=false;
+});
 document.getElementById("pin-dialog-form").addEventListener("submit",async event=>{
   event.preventDefault();
   if(!activeProfile||!pendingPinCoordinates)return;
@@ -2954,18 +3461,21 @@ document.getElementById("pin-dialog-form").addEventListener("submit",async event
     document.getElementById("pin-dialog-status").textContent="Add a place name before saving it to your map.";
     return;
   }
-  const submitButton=event.currentTarget.querySelector('button[type="submit"]');
+  if(pinUsesTypedLocation&&!pinCoordinatesFromSearch){
+    await previewTypedPinLocation();
+    return;
+  }
+  const submitButton=document.getElementById("pin-confirm-button");
   submitButton.disabled=true;
-  submitButton.textContent="Resolving coordinates…";
+  submitButton.textContent="Saving pin…";
   try{
-    const resolved=await resolvePinLocation(name,pendingPinCoordinates);
     const pin={
       id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`,
       name,
-      latitude:resolved.latitude,
-      longitude:resolved.longitude,
+      latitude:pendingPinCoordinates.latitude,
+      longitude:pendingPinCoordinates.longitude,
       createdAt:Date.now(),
-      highlights:getLocalPinHighlights({name,...resolved})
+      highlights:getLocalPinHighlights({name,...pendingPinCoordinates})
     };
     saveProfileUpdates({travelPins:[...getProfilePins(),pin]});
     const ownerEmail=activeProfile.email;
@@ -2979,7 +3489,7 @@ document.getElementById("pin-dialog-form").addEventListener("submit",async event
     document.getElementById("pin-dialog-status").textContent=`Could not save this pin: ${error.message}`;
   }finally{
     submitButton.disabled=false;
-    submitButton.textContent="Save this pin";
+    updatePinConfirmButton();
   }
 });
 document.getElementById("open-recap-button").addEventListener("click",openTravelRecap);
@@ -3004,11 +3514,15 @@ document.getElementById("clear-visited-input-button").addEventListener("click",(
 });
 document.getElementById("add-current-wishlist-button").addEventListener("click",()=>{
   if(!activeProfile){showAuth("login","Sign in to build your future plans.");return;}
-  addWishlistEntry(selectedDestination ? selectedDestination.name : document.getElementById("wishlist-input").value);
+  if(!selectedDestination){
+    document.getElementById("wishlist-input-status").textContent="Choose a destination first, then add it to your wishlist.";
+    return;
+  }
+  addWishlistEntry("wishlist-input-status",selectedDestination);
 });
 document.getElementById("add-wishlist-button").addEventListener("click",()=>{
   if(!activeProfile){showAuth("login","Sign in to plan future trips.");return;}
-  addWishlistEntry(document.getElementById("wishlist-input").value);
+  addWishlistEntry("wishlist-input-status",wishlistAutocomplete.get("wishlist-input")?.selected);
 });
 document.getElementById("planner-close").addEventListener("click",closeWishlistPlanner);
 document.getElementById("planner-save-button").addEventListener("click",saveWishlistPlanner);
@@ -3023,13 +3537,18 @@ document.getElementById("visited-places-list").addEventListener("click",event=>{
     }
   }
 });
-document.getElementById("wishlist-list").addEventListener("click",event=>{
+document.getElementById("wishlist-list").addEventListener("click",async event=>{
   const removeButton=event.target.closest("[data-remove-wishlist]");
   if(removeButton){removeWishlistEntry(removeButton.dataset.removeWishlist);return;}
   const item=event.target.closest("[data-planner-id]");
   if(item){
     const plannerItem=getWishlistItems().find(entry=>entry.id===item.dataset.plannerId);
-    if(plannerItem)openWishlistPlanner(plannerItem);
+    if(plannerItem){
+      const resolved=await resolveWishlistCoordinates(plannerItem,"wishlist-input-status");
+      if(!resolved)return;
+      flyToWishlistDestination(resolved);
+      openWishlistPlanner(resolved);
+    }
   }
 });
 document.getElementById("recap-previous").addEventListener("click",()=>{
@@ -3067,7 +3586,12 @@ document.addEventListener("keydown",event=>{
   else if(!document.getElementById("travel-recap").hidden)closeTravelRecap();
   else if(!document.getElementById("pin-dialog").hidden)closePinDialog();
   else if(!document.getElementById("planner-drawer").hidden)closeWishlistPlanner();
-  else if(pinDropMode)setPinDropMode(false);
+  else if(pinDropMode&&pendingPinCoordinates){
+    setPinDropMode(false);
+    document.getElementById("pin-dialog").hidden=false;
+    document.getElementById("pin-mode-status").hidden=true;
+    document.getElementById("pin-name-input").focus();
+  }else if(pinDropMode)setPinDropMode(false);
 });
 
 async function loadDestinationRecommendations(destination){
@@ -3263,6 +3787,7 @@ function renderProfileSummary(){
   document.getElementById("profile-visited-count").textContent=String(visitedCount);
   document.getElementById("profile-wishlist-count").textContent=String(wishlist.length);
   document.getElementById("profile-liked-count").textContent=String(likedSpots.length);
+  renderReminderSettings();
   renderProfileHistory("visited");
 }
 
@@ -3366,6 +3891,38 @@ async function geocodePlaceName(placeName){
   }
 }
 
+async function reverseGeocodePinName(location){
+  const query=new URLSearchParams({
+    format:"jsonv2",
+    lat:String(location.latitude),
+    lon:String(location.longitude),
+    zoom:"18",
+    addressdetails:"1"
+  });
+  const response=await fetch(`https://nominatim.openstreetmap.org/reverse?${query}`);
+  if(!response.ok)throw new Error(`Reverse geocoding failed: ${response.status}`);
+  const result=await response.json();
+  const address=result.address||{};
+  const locality=address.city||address.town||address.village||address.municipality||address.hamlet||address.county||address.state;
+  const name=[locality,address.country].filter(Boolean).join(", ");
+  if(name)return name;
+  return String(result.display_name||"").split(",").slice(0,2).map(part=>part.trim()).filter(Boolean).join(", ");
+}
+
+async function resolvePinLocation(placeName,fallbackLocation=null){
+  const typedName=String(placeName||"").trim();
+  if(!typedName&&fallbackLocation)return fallbackLocation;
+  const fallback=fallbackLocation&&Number.isFinite(fallbackLocation.latitude)&&Number.isFinite(fallbackLocation.longitude)
+    ?fallbackLocation
+    :null;
+  if(!typedName)return fallback;
+  const geocoded=await geocodePlaceName(typedName);
+  if(geocoded&&Number.isFinite(geocoded.latitude)&&Number.isFinite(geocoded.longitude)){
+    return {latitude:Number(geocoded.latitude),longitude:Number(geocoded.longitude),country:geocoded.name||fallback?.country||""};
+  }
+  return fallback||{latitude:0,longitude:0,country:""};
+}
+
 function renderTravelCollections(){
   const visitedList=document.getElementById("visited-places-list");
   const wishlistList=document.getElementById("wishlist-list");
@@ -3418,7 +3975,7 @@ function renderTravelCollections(){
       main.dataset.plannerId=item.id;
       const name=document.createElement("span");
       name.className="travel-list-name";
-      name.textContent=item.name;
+      name.textContent=item.displayName||item.name;
       const meta=document.createElement("span");
       meta.className="travel-list-meta";
       meta.textContent=item.date ? new Date(`${item.date}T00:00:00`).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}) : "No date set";
@@ -3512,31 +4069,42 @@ async function addVisitedPlacesFromBulkInput({inputId="visited-places-input",sta
   if(openRecap)openTravelRecap();
 }
 
-function addWishlistEntry(entryName,statusId="pin-dialog-status"){
+function addWishlistEntry(statusId="pin-dialog-status",destination=null){
   if(!activeProfile)return;
-  const value=String(entryName||document.getElementById("wishlist-input").value||"").trim();
   const status=document.getElementById(statusId);
-  if(!value){
-    status.textContent="Enter a destination name before adding it to the wishlist.";
+  if(!destination
+    ||!String(destination.name||"").trim()
+    ||!Number.isFinite(Number(destination.latitude))
+    ||Number(destination.latitude)<-90
+    ||Number(destination.latitude)>90
+    ||!Number.isFinite(Number(destination.longitude))
+    ||Number(destination.longitude)<-180
+    ||Number(destination.longitude)>180){
+    status.textContent="Please select a valid city or country from the suggestions.";
     return;
   }
+  const value=String(destination.name).trim();
   const wishlist=getWishlistItems();
   const normalizedValue=normalizePlaceName(value);
-  if(wishlist.some(item=>normalizePlaceName(item.name)===normalizedValue&&normalizedValue)){
+  if(wishlist.some(item=>normalizePlaceName(item.name)===normalizedValue
+    &&normalizePlaceName(item.country)===normalizePlaceName(destination.country||""))){
     status.textContent="That destination is already on your wishlist.";
     return;
   }
-  const destination=selectedDestination && normalizePlaceName(selectedDestination.name)===normalizePlaceName(value)
-    ?selectedDestination
-    :null;
   const item={
     id:crypto.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`,
     name:value,
+    displayName:destination.displayName||[value,destination.admin1,destination.country].filter(Boolean).join(", "),
+    country:String(destination.country||""),
+    admin1:String(destination.admin1||""),
+    kind:destination.kind||"city",
+    feature_code:String(destination.feature_code||""),
     date:"",
     notes:"",
     activities:[],
-    latitude:destination?.latitude ?? null,
-    longitude:destination?.longitude ?? null,
+    latitude:Number(destination.latitude),
+    longitude:Number(destination.longitude),
+    angularSpan:Number(destination.angularSpan)||0,
     createdAt:Date.now()
   };
   try{
@@ -3548,8 +4116,56 @@ function addWishlistEntry(entryName,statusId="pin-dialog-status"){
   }
   const inputId=statusId==="wishlist-modal-status"?"wishlist-modal-input":"wishlist-input";
   document.getElementById(inputId).value="";
+  const autocomplete=wishlistAutocomplete.get(inputId);
+  if(autocomplete){
+    autocomplete.selected=null;
+    autocomplete.list.replaceChildren();
+    autocomplete.list.hidden=true;
+    autocomplete.input.setAttribute("aria-expanded","false");
+  }
   renderTravelCollections();
   status.textContent=`Added ${value} to your wishlist.`;
+}
+
+async function resolveWishlistCoordinates(item,statusId){
+  if(Number.isFinite(item.latitude)&&item.latitude>=-90&&item.latitude<=90
+    &&Number.isFinite(item.longitude)&&item.longitude>=-180&&item.longitude<=180)return item;
+  const status=document.getElementById(statusId);
+  try{
+    const results=await getGlobalGeocodingResults(item.name);
+    const places=rankWishlistGeocodingResults(results,item.name);
+    const local=getLocalSearchSuggestions(item.name).filter(place=>
+      Number.isFinite(place.latitude)&&Number.isFinite(place.longitude)
+      &&place.latitude>=-90&&place.latitude<=90&&place.longitude>=-180&&place.longitude<=180);
+    const destination=places[0]||local[0];
+    if(!destination){
+      status.textContent=`Could not find verified coordinates for ${item.name}.`;
+      return null;
+    }
+    const updated={
+      ...item,
+      name:destination.name,
+      displayName:destination.displayName||getGeocodingDisplayName(destination),
+      country:destination.country||"",
+      admin1:destination.admin1||"",
+      kind:destination.kind||"city",
+      feature_code:destination.feature_code||"",
+      latitude:Number(destination.latitude),
+      longitude:Number(destination.longitude),
+      angularSpan:Number(destination.angularSpan)||0
+    };
+    saveProfileUpdates({wishlist:getWishlistItems().map(entry=>entry.id===item.id?updated:entry)});
+    return updated;
+  }catch(error){
+    console.error("Unable to resolve Wishlist destination coordinates:",error);
+    status.textContent=`Could not locate ${item.name}: ${error.message}`;
+    return null;
+  }
+}
+
+function flyToWishlistDestination(item){
+  if(!Number.isFinite(item.latitude)||!Number.isFinite(item.longitude))return;
+  flyToCoordinates(item.latitude,item.longitude,item.angularSpan||.45);
 }
 
 function openWishlistPlanner(item){
@@ -3843,7 +4459,7 @@ async function selectDestination(destinationData,{lockFocus=true}={}){
     ...destination,
     name:destination.name||inputName,
     kind:destination.kind||"city",
-    country:destination.country||"",
+    country:destination.country||(destination.kind==="country"?destination.name||inputName:""),
     latitude:Number(destination.latitude),
     longitude:Number(destination.longitude)
   };
@@ -3883,17 +4499,33 @@ function getGeocodingDisplayName(place){
   return [place.name,place.admin1,place.country].filter(Boolean).join(", ");
 }
 
-function rankGeocodingResults(results,query){
+function rankWishlistGeocodingResults(results,query){
+  return rankGeocodingResults(results,query,true);
+}
+
+function rankGeocodingResults(results,query,includeAdministrative=false){
   const normalizedQuery=normalizePlaceName(query);
   return results
-    .filter(place=>/^PPL/.test(place.feature_code||"")
-      &&Number.isFinite(place.latitude)&&Number.isFinite(place.longitude))
+    .filter(place=>{
+      const featureCode=String(place.feature_code||"");
+      const isPlace=/^PPL/.test(featureCode);
+      const isAdministrative=includeAdministrative&&(/^(ADM[0-9]+|PCLI|PCL[A-Z]+)$/.test(featureCode));
+      return (isPlace||isAdministrative)
+        &&typeof place.name==="string"
+        &&place.latitude!==null&&place.latitude!==undefined
+        &&place.longitude!==null&&place.longitude!==undefined
+        &&Number.isFinite(Number(place.latitude))
+        &&Number.isFinite(Number(place.longitude))
+        &&Number(place.latitude)>=-90&&Number(place.latitude)<=90
+        &&Number(place.longitude)>=-180&&Number(place.longitude)<=180;
+    })
     .map(place=>{
       const label=getGeocodingDisplayName(place);
       const displayName=normalizePlaceName(label);
       const name=normalizePlaceName(place.name);
       const exact=displayName===normalizedQuery?0:displayName.includes(normalizedQuery)?1:name===normalizedQuery?2:normalizedQuery.startsWith(name)?3:name.startsWith(normalizedQuery)?4:5;
-      const importance=place.feature_code==="PPLC"?0:/^PPLA\d*$/.test(place.feature_code||"")?1:2;
+      const featureCode=String(place.feature_code||"");
+      const importance=featureCode==="PPLC"?0:/^PPLA\d*$/.test(featureCode)?1:/^ADM/.test(featureCode)?2:3;
       return {...place,displayName:label,relevance:exact,importance,population:Number(place.population)||0};
     })
     .sort((first,second)=>first.relevance-second.relevance
@@ -3905,14 +4537,168 @@ function rankGeocodingResults(results,query){
       &&Math.abs(candidate.latitude-place.latitude)<.01
       &&Math.abs(candidate.longitude-place.longitude)<.01)===index)
     .slice(0,8)
-    .map(place=>({
-      ...place,
-      kind:"city",
-      country:place.country||"",
-      latitude:Number(place.latitude),
-      longitude:Number(place.longitude),
-      angularSpan:.45
-    }));
+    .map(place=>{
+      const kind=/^(PCLI|PCL|ADM0)/.test(place.feature_code||"")?"country":/^ADM/.test(place.feature_code||"")?"region":"city";
+      return {
+        ...place,
+        kind,
+        country:place.country||(kind==="country"?place.name:""),
+        latitude:Number(place.latitude),
+        longitude:Number(place.longitude),
+        angularSpan:kind==="country"?30:kind==="region"?8:.45
+      };
+    });
+}
+
+const wishlistAutocomplete=new Map();
+
+async function getGlobalGeocodingResults(query){
+    const key=normalizePlaceName(query);
+    let results=geocodingCache.get(key);
+    if(results)return results;
+    const params=new URLSearchParams({name:query,count:"100",language:"en",format:"json"});
+    const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
+    if(!response.ok)throw new Error(`Global place search failed: ${response.status}`);
+    const data=await response.json();
+    results=Array.isArray(data.results)?data.results:[];
+    geocodingCache.set(key,results);
+    if(geocodingCache.size>50)geocodingCache.delete(geocodingCache.keys().next().value);
+    return results;
+}
+
+function renderWishlistSuggestions(state,places,message=""){
+    state.list.replaceChildren();
+    for(const place of places){
+      const option=document.createElement("button");
+      option.type="button";
+      option.className="wishlist-suggestion";
+      option.setAttribute("role","option");
+      const title=document.createElement("span");
+      title.textContent=place.displayName||getGeocodingDisplayName(place);
+      const detail=document.createElement("small");
+      detail.textContent=place.kind==="country"?"Country":place.kind==="region"?"Region":[place.admin1,place.country].filter(Boolean).join(" · ")||"City or town";
+      option.append(title,detail);
+      option.addEventListener("click",()=>{
+        state.selected=place;
+        state.input.value=place.displayName||getGeocodingDisplayName(place);
+        state.list.hidden=true;
+        state.input.setAttribute("aria-expanded","false");
+        document.getElementById(state.statusId).textContent="";
+      });
+      state.list.append(option);
+    }
+    if(message){
+      const status=document.createElement("div");
+      status.className="wishlist-suggestions-status";
+      status.setAttribute("role","status");
+      status.textContent=message;
+      state.list.append(status);
+    }
+    state.list.hidden=!places.length&&!message;
+    state.input.setAttribute("aria-expanded",String(!state.list.hidden));
+}
+
+async function loadWishlistSuggestions(state,query,request){
+    try{
+      const apiResults=await getGlobalGeocodingResults(query);
+      if(request!==state.request||state.input.value.trim()!==query)return;
+      const globalPlaces=rankWishlistGeocodingResults(apiResults,query);
+      const localPlaces=getLocalSearchSuggestions(query)
+        .filter(place=>Number.isFinite(place.latitude)&&place.latitude>=-90&&place.latitude<=90
+          &&Number.isFinite(place.longitude)&&place.longitude>=-180&&place.longitude<=180)
+        .map(place=>({
+          ...place,
+          country:place.kind==="country"?place.name:place.country||"",
+          displayName:place.displayName||[place.name,place.country].filter(Boolean).join(", "),
+          latitude:Number(place.latitude),
+          longitude:Number(place.longitude),
+          angularSpan:place.angularSpan|| (place.kind==="country"?30:.45)
+        }));
+      const exactCountry=priorityCountryIndex.get(normalizePlaceName(query));
+      const suggestions=exactCountry
+        ?localPlaces.filter(place=>normalizePlaceName(place.name)===normalizePlaceName(exactCountry.name))
+        :[];
+      for(const place of globalPlaces){
+        if(!suggestions.some(item=>normalizePlaceName(item.name)===normalizePlaceName(place.name)
+          &&normalizePlaceName(item.country)===normalizePlaceName(place.country))){
+          suggestions.push(place);
+        }
+      }
+      for(const place of localPlaces){
+        if(!suggestions.some(item=>normalizePlaceName(item.name)===normalizePlaceName(place.name)
+          &&normalizePlaceName(item.country)===normalizePlaceName(place.country))){
+          suggestions.push(place);
+        }
+      }
+      renderWishlistSuggestions(state,suggestions.slice(0,8),suggestions.length?"":"No verified locations found. Try a city, region, or country.");
+    }catch(error){
+      if(request!==state.request)return;
+      console.error("Unable to load Wishlist location suggestions:",error);
+      const localPlaces=getLocalSearchSuggestions(query)
+        .filter(place=>Number.isFinite(place.latitude)&&place.latitude>=-90&&place.latitude<=90
+          &&Number.isFinite(place.longitude)&&place.longitude>=-180&&place.longitude<=180)
+        .map(place=>({
+          ...place,
+          country:place.kind==="country"?place.name:place.country||"",
+          displayName:place.displayName||[place.name,place.country].filter(Boolean).join(", "),
+          latitude:Number(place.latitude),
+          longitude:Number(place.longitude)
+        }));
+      renderWishlistSuggestions(state,localPlaces,localPlaces.length?"Global search is unavailable. Select a verified local match.":"Location search is unavailable. Please try again.");
+    }
+}
+
+function initializeWishlistAutocomplete(inputId,listId,statusId){
+    const state={
+      input:document.getElementById(inputId),
+      list:document.getElementById(listId),
+      statusId,
+      selected:null,
+      request:0,
+      timer:0
+    };
+    wishlistAutocomplete.set(inputId,state);
+    state.input.addEventListener("input",()=>{
+      state.selected=null;
+      document.getElementById(statusId).textContent="";
+      const query=state.input.value.trim();
+      const request=++state.request;
+      window.clearTimeout(state.timer);
+      if(query.length<2){
+        renderWishlistSuggestions(state,[]);
+        return;
+      }
+      renderWishlistSuggestions(state,[],"Searching locations…");
+      state.timer=window.setTimeout(()=>loadWishlistSuggestions(state,query,request),220);
+    });
+    state.input.addEventListener("keydown",event=>{
+      if(event.key==="Escape"){
+        state.list.hidden=true;
+        state.input.setAttribute("aria-expanded","false");
+        return;
+      }
+      if(event.key==="ArrowDown"){
+        const option=state.list.querySelector(".wishlist-suggestion");
+        if(option){event.preventDefault();option.focus();}
+      }
+    });
+    state.list.addEventListener("keydown",event=>{
+      const options=[...state.list.querySelectorAll("button[role='option']")];
+      const index=options.indexOf(event.target);
+      if(event.key==="ArrowDown"&&options.length){
+        event.preventDefault();
+        options[(index+1)%options.length].focus();
+      }else if(event.key==="ArrowUp"){
+        event.preventDefault();
+        if(index<=0)state.input.focus();
+        else options[index-1].focus();
+      }
+    });
+    document.addEventListener("pointerdown",event=>{
+      if(event.target===state.input||state.list.contains(event.target))return;
+      state.list.hidden=true;
+      state.input.setAttribute("aria-expanded","false");
+    });
 }
 
 function renderSearchSuggestions(matches=getLocalSearchSuggestions(input.value),status=""){
@@ -3948,16 +4734,7 @@ function renderSearchSuggestions(matches=getLocalSearchSuggestions(input.value),
 async function loadGlobalSearchSuggestions(query,request){
   const key=normalizePlaceName(query);
   try{
-    let results=geocodingCache.get(key);
-    if(!results){
-      const params=new URLSearchParams({name:query,count:"100",language:"en",format:"json"});
-      const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
-      if(!response.ok)throw new Error(`Global place search failed: ${response.status}`);
-      const data=await response.json();
-      results=Array.isArray(data.results)?data.results:[];
-      geocodingCache.set(key,results);
-      if(geocodingCache.size>50)geocodingCache.delete(geocodingCache.keys().next().value);
-    }
+    const results=await getGlobalGeocodingResults(query);
     if(request!==geocodingRequest||normalizePlaceName(input.value)!==key)return;
     const globalResults=rankGeocodingResults(results,query);
     const localResults=getLocalSearchSuggestions(query);
@@ -3988,6 +4765,9 @@ function updateSearchSuggestions(){
   renderSearchSuggestions(getLocalSearchSuggestions(query),"Searching worldwide…");
   geocodingTimer=window.setTimeout(()=>loadGlobalSearchSuggestions(query,request),220);
 }
+
+initializeWishlistAutocomplete("wishlist-input","wishlist-suggestions","wishlist-input-status");
+initializeWishlistAutocomplete("wishlist-modal-input","wishlist-modal-suggestions","wishlist-modal-status");
 
 const cityMarkerLayer=document.getElementById("city-label-layer");
 const cityMarkers=new Map();
@@ -4065,6 +4845,7 @@ let flashcardGeneration=0;
 function decideCurrentFlashcard(decision,cardElement){
   if(!selectedDestination||flashcardIndex>=currentFlashcards.length)return;
   if(cardElement.dataset.deciding)return;
+  recordReminderActivity();
   const generation=flashcardGeneration;
   const card=currentFlashcards[flashcardIndex];
   if(!card?.id||seenFlashcardIds.has(card.id))return;
@@ -4109,6 +4890,7 @@ polaroidSlot.addEventListener("click",event=>{
 });
 polaroidSlot.addEventListener("pointerdown",event=>{
   if(event.target.closest("button,a")||!event.target.closest(".polaroid"))return;
+  recordReminderActivity();
   polaroidSlot.setPointerCapture(event.pointerId);
   flashcardDragStart={x:event.clientX,y:event.clientY};
   event.target.closest(".polaroid").classList.add("is-dragging");
