@@ -130,14 +130,20 @@
       body.auth-locked #app-shell { visibility: hidden; pointer-events: none; }
       .auth-screen { position: fixed; inset: 0; z-index: 100; display: grid; overflow: auto; padding: 28px 16px; place-items: center; background: radial-gradient(ellipse at 18% 18%, rgba(35,83,91,.46), transparent 42%), radial-gradient(ellipse at 85% 78%, rgba(91,58,47,.34), transparent 38%), rgba(5,9,14,.88); backdrop-filter: blur(12px); }
       .auth-screen[hidden] { display: none; }
-      .auth-card { width: min(100%, 480px); padding: 30px; border: 1px solid rgba(192,214,224,.2); border-radius: 18px; background: linear-gradient(145deg,rgba(19,31,42,.9),rgba(9,16,24,.94)); box-shadow: 0 28px 100px rgba(0,0,0,.52), 0 0 55px rgba(96,190,185,.08); backdrop-filter: blur(24px); }
+      .auth-card { width: min(100%, 480px); padding: 24px; border: 1px solid rgba(192,214,224,.2); border-radius: 18px; background: linear-gradient(145deg,rgba(19,31,42,.9),rgba(9,16,24,.94)); box-shadow: 0 28px 100px rgba(0,0,0,.52), 0 0 55px rgba(96,190,185,.08); backdrop-filter: blur(24px); }
       .auth-brand { margin: 0 0 6px; color: var(--accent); font: 10px ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; }
       .auth-title { margin: 0; font-size: clamp(28px, 7vw, 38px); font-weight: 550; letter-spacing: -.04em; }
-      .auth-intro { margin: 8px 0 22px; color: #b6c3cb; font-size: 13px; line-height: 1.6; }
-      .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 20px; padding: 4px; border: 1px solid rgba(192,214,224,.16); border-radius: 9px; background: rgba(255,255,255,.035); }
+      .auth-intro { margin: 6px 0 14px; color: #b6c3cb; font-size: 13px; line-height: 1.5; }
+      .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 12px; padding: 4px; border: 1px solid rgba(192,214,224,.16); border-radius: 9px; background: rgba(255,255,255,.035); }
       .auth-tab { padding: 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 550 12px system-ui, sans-serif; cursor: pointer; transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease; }
       .auth-tab[aria-selected="true"] { background: rgba(158,213,206,.14); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(158,213,206,.16), 0 0 20px rgba(94,206,194,.08); }
       .auth-form { display: grid; gap: 13px; }
+      #signup-form { gap: 8px; }
+      #signup-form .auth-field input:not([type="file"]) { min-height: 38px; }
+      #signup-form .auth-bio-input { min-height: 76px; }
+      #signup-form .auth-bio-tools { min-height: 34px; }
+      #signup-form .auth-avatar-preview { width: 44px; height: 44px; }
+      #signup-form .avatar-option { width: 30px; height: 30px; }
       .auth-form[hidden] { display: none; }
       .auth-form:not([hidden]) { animation: auth-form-enter 220ms ease both; }
       @keyframes auth-form-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -166,6 +172,17 @@
       .auth-submit:disabled { opacity: .65; cursor: progress; }
       .auth-status { min-height: 18px; margin: 14px 0 0; color: #ffb5a8; font-size: 11px; line-height: 1.45; }
       .auth-privacy { margin: 12px 0 0; color: #80919a; font-size: 10px; line-height: 1.5; }
+      .auth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 10px 0 8px; color: #83979f; font: 9px ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
+      .auth-divider::before, .auth-divider::after { content: ""; height: 1px; background: linear-gradient(90deg,transparent,rgba(192,214,224,.22)); }
+      .auth-divider::after { background: linear-gradient(90deg,rgba(192,214,224,.22),transparent); }
+      .auth-social-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .auth-social-button, .auth-guest-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; border: 1px solid rgba(192,214,224,.18); border-radius: 8px; background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); color: #eef4f7; font: 600 11px system-ui, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.12); backdrop-filter: blur(14px); transition: transform 160ms ease,border-color 160ms ease,background 160ms ease; }
+      .auth-social-button:hover, .auth-guest-button:hover { transform: translateY(-1px); border-color: rgba(158,213,206,.48); background: linear-gradient(145deg,rgba(158,213,206,.13),rgba(255,255,255,.035)); }
+      .auth-social-button svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .auth-guest-button { width: 100%; margin-top: 8px; min-height: 40px; background: transparent; color: #b9cbc9; }
+      @media (max-width: 480px) {
+        .auth-social-options { grid-template-columns: 1fr; }
+      }
       .user-profile { position: fixed; z-index: 20; top: 22px; left: 22px; display: flex; max-width: 260px; align-items: center; gap: 9px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: rgba(9,16,23,.94); box-shadow: 0 14px 40px rgba(0,0,0,.32); backdrop-filter: blur(18px); }
       .user-profile[hidden] { display: none; }
       .profile-avatar { width: 32px; height: 32px; padding: 0; color: var(--ink); font-size: 18px; cursor: pointer; transition: border-color 160ms ease, box-shadow 160ms ease; }
@@ -304,6 +321,14 @@
       .recap-cover-stat { margin-top: 28px; color: #c4d2d7; font-size: clamp(15px,3vw,20px); }
       .recap-cover-number { display: block; color: var(--accent); font-size: clamp(48px,12vw,88px); font-weight: 600; letter-spacing: -.06em; line-height: 1; text-shadow: 0 0 34px rgba(94,206,194,.25); }
       .recap-empty { margin-top: 24px; padding: 16px; border: 1px dashed rgba(192,214,224,.2); border-radius: 9px; color: #aebdc4; font-size: 12px; line-height: 1.6; }
+      .recap-preview-banner { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 18px; padding: 11px 13px; border: 1px solid rgba(158,213,206,.28); border-radius: 10px; background: linear-gradient(120deg,rgba(158,213,206,.12),rgba(176,155,255,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.16); backdrop-filter: blur(16px); color: #d8eae7; font-size: 11px; line-height: 1.45; }
+      .recap-preview-banner strong { display: block; margin-bottom: 2px; color: #d6fff3; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+      .recap-preview-blueprint { position: relative; overflow: hidden; margin-top: 20px; padding: 18px; border: 1px solid rgba(193,163,255,.22); border-radius: 16px; background: radial-gradient(circle at 82% 18%,rgba(119,233,212,.12),transparent 25%),linear-gradient(145deg,rgba(193,163,255,.11),rgba(255,255,255,.025)); box-shadow: inset 0 1px 0 rgba(255,255,255,.05),0 16px 36px rgba(0,0,0,.18); }
+      .recap-preview-route { height: 74px; margin: 12px 0 16px; border: 1px dashed rgba(193,163,255,.28); border-radius: 12px; background: radial-gradient(circle at 18% 55%,#b7ffe9 0 4px,transparent 5px),radial-gradient(circle at 78% 38%,#c4a4ff 0 4px,transparent 5px),linear-gradient(155deg,transparent 47%,rgba(193,163,255,.28) 48%,rgba(193,163,255,.28) 49%,transparent 50%),rgba(4,10,18,.22); }
+      .recap-preview-card { margin-top: 14px; padding: 16px; border: 1px solid rgba(204,214,255,.16); border-radius: 13px; background: rgba(255,255,255,.045); }
+      .recap-preview-card h3 { margin: 5px 0 7px; font-size: clamp(28px,7vw,48px); line-height: 1; }
+      .recap-preview-card p { margin: 0; color: #aebdc9; font-size: 12px; line-height: 1.55; }
+      .recap-preview-cta { width: 100%; margin-top: 18px; }
       .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
       .search-dock {
         position: fixed;
@@ -1026,6 +1051,26 @@
           <button class="auth-tab" id="login-tab" type="button" role="tab" aria-controls="login-form" aria-selected="true">Log in</button>
           <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-controls="signup-form" aria-selected="false">Create account</button>
         </div>
+        <div class="auth-social-options" aria-label="Social sign in">
+          <button class="auth-social-button" id="google-login-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.51h3.24c1.89-1.74 2.98-4.31 2.98-7.36Z"/>
+              <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.63-2.42l-3.24-2.51c-.9.61-2.05.97-3.39.97-2.61 0-4.82-1.76-5.61-4.13H3.05v2.58A10 10 0 0 0 12 22Z"/>
+              <path fill="#FBBC05" d="M6.39 13.91A6 6 0 0 1 6.07 12c0-.66.12-1.31.32-1.91V7.51H3.05A10 10 0 0 0 2 12c0 1.62.39 3.15 1.05 4.49l3.34-2.58Z"/>
+              <path fill="#EA4335" d="M12 5.96c1.47 0 2.79.51 3.82 1.5l2.87-2.87A9.62 9.62 0 0 0 12 2a10 10 0 0 0-8.95 5.51l3.34 2.58C7.18 7.72 9.39 5.96 12 5.96Z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+          <button class="auth-social-button" id="facebook-login-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+              <path fill="#fff" d="M16.2 15.33l.43-2.8h-2.69v-1.82c0-.77.38-1.51 1.59-1.51h1.22V6.78s-1.11-.19-2.17-.19c-2.22 0-3.67 1.35-3.67 3.79v2.14H8.33v2.81h2.58V22A10 10 0 0 0 13 22v-6.67h2.2Z"/>
+            </svg>
+            <span>Continue with Facebook</span>
+          </button>
+        </div>
+        <button class="auth-guest-button" id="guest-login-button" type="button">Continue as Guest</button>
+        <div class="auth-divider" aria-label="Email account options">OR</div>
         <form class="auth-form" id="login-form" role="tabpanel" aria-labelledby="login-tab" novalidate>
           <label class="auth-field">Email
             <input id="login-email" type="email" autocomplete="email" maxlength="254" required />
@@ -1084,6 +1129,7 @@ import * as THREE from "https://esm.sh/three@0.180.0";
 import { OrbitControls } from "https://esm.sh/three@0.180.0/examples/jsm/controls/OrbitControls.js";
 const accountStorageKey="elsewhere.accounts.v1";
 const accountSessionKey="elsewhere.session.v1";
+const guestStorageKey="elsewhere.guest.v1";
 const passwordIterations=310000;
 const presetAvatars=["🧭","🌍","🪁","🌿","☀️","🌙"];
 const authScreen=document.getElementById("auth-screen");
@@ -1113,6 +1159,14 @@ function recordReminderActivity(){
   }
 }
 
+let lastReminderActivityWrite=0;
+function recordThrottledReminderActivity(){
+  const now=Date.now();
+  if(now-lastReminderActivityWrite<15000)return;
+  lastReminderActivityWrite=now;
+  recordReminderActivity();
+}
+
 function getReminderMessage(){
   const wishlist=normalizeWishlist(activeProfile?.wishlist);
   if(wishlist.length){
@@ -1135,7 +1189,11 @@ function showReminderNudge(){
 function sendBrowserReminder(){
   if(typeof window.Notification==="undefined"||window.Notification.permission!=="granted")return false;
   try{
-    const notification=new window.Notification("Elsewhere misses you!",{body:getReminderMessage()});
+    const notification=new window.Notification("Elsewhere misses you!",{
+      body:getReminderMessage(),
+      tag:"elsewhere-travel-reminder",
+      icon:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23132029'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%237bd8c8'/%3E%3Cpath d='M32 12v40M12 32h40' stroke='%23fff' stroke-width='3' opacity='.75'/%3E%3C/svg%3E"
+    });
     notification.addEventListener("click",()=>{
       window.focus();
       notification.close();
@@ -1255,6 +1313,13 @@ document.getElementById("reminder-test-button").addEventListener("click",async()
 });
 document.getElementById("reminder-nudge-close").addEventListener("click",()=>{
   document.getElementById("travel-reminder-nudge").hidden=true;
+});
+document.addEventListener("pointerdown",recordThrottledReminderActivity,{passive:true});
+document.addEventListener("keydown",recordThrottledReminderActivity);
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"||document.visibilityState==="hidden"){
+    recordReminderActivity();
+  }
 });
 document.getElementById("reminder-explore-button").addEventListener("click",()=>{
   document.getElementById("travel-reminder-nudge").hidden=true;
@@ -1397,6 +1462,64 @@ function normalizeLikedSpots(items=[]){
     });
 }
 
+function readGuestProfile(){
+  try{
+    const stored=JSON.parse(localStorage.getItem(guestStorageKey)||"null");
+    if(!stored||typeof stored!=="object")return null;
+    return {
+      ...stored,
+      isGuest:true,
+      email:"guest@elsewhere.local",
+      username:String(stored.username||"Guest Explorer"),
+      avatar:String(stored.avatar||"🧭"),
+      travelBio:String(stored.travelBio||""),
+      travelPins:normalizeTravelPins(stored.travelPins),
+      wishlist:normalizeWishlist(stored.wishlist),
+      likedSpots:normalizeLikedSpots(stored.likedSpots)
+    };
+  }catch(error){
+    console.error("Unable to read guest travel data:",error);
+    return null;
+  }
+}
+
+function mergeTravelData(existingProfile){
+  const guest=readGuestProfile();
+  if(!guest)return existingProfile;
+  const pinKeys=new Set();
+  const pins=[...normalizeTravelPins(existingProfile?.travelPins),...guest.travelPins].filter(pin=>{
+    const key=`${normalizePlaceName(pin.name)}|${pin.latitude}|${pin.longitude}`;
+    if(pinKeys.has(key))return false;
+    pinKeys.add(key);
+    return true;
+  });
+  return {
+    ...existingProfile,
+    travelPins:pins,
+    wishlist:normalizeWishlist([...(existingProfile?.wishlist||[]),...guest.wishlist]),
+    likedSpots:normalizeLikedSpots([...(existingProfile?.likedSpots||[]),...guest.likedSpots])
+  };
+}
+
+function clearGuestData(){
+  localStorage.removeItem(guestStorageKey);
+}
+
+function mergeGuestIntoAccount(profile){
+  const merged=mergeTravelData(profile);
+  const accounts=readAccounts();
+  const accountIndex=accounts.findIndex(account=>account.email===merged.email);
+  if(accountIndex>=0){
+    accounts[accountIndex]={...accounts[accountIndex],...merged};
+  }else{
+    accounts.push(merged);
+  }
+  localStorage.setItem(accountStorageKey,JSON.stringify(accounts));
+  clearGuestData();
+  localStorage.setItem(accountSessionKey,merged.email);
+  return merged;
+}
+
 function setAuthenticated(profile){
   activeProfile={
     ...profile,
@@ -1410,7 +1533,7 @@ function setAuthenticated(profile){
   document.getElementById("profile-name").textContent=activeProfile.username;
   const avatar=document.getElementById("profile-avatar");
   avatar.replaceChildren();
-  if(activeProfile.avatar.startsWith("data:image/jpeg;base64,")){
+  if(typeof activeProfile.avatar==="string"&&activeProfile.avatar.startsWith("data:image/jpeg;base64,")){
     const image=document.createElement("img");
     image.src=activeProfile.avatar;
     image.alt="";
@@ -1424,6 +1547,19 @@ function setAuthenticated(profile){
 
 function saveProfileUpdates(updates){
   if(!activeProfile)throw new Error("Sign in before saving travel memories.");
+  if(activeProfile.isGuest){
+    activeProfile={
+      ...activeProfile,
+      travelPins:normalizeTravelPins(updates?.travelPins ?? activeProfile.travelPins),
+      wishlist:normalizeWishlist(updates?.wishlist ?? activeProfile.wishlist),
+      likedSpots:normalizeLikedSpots(updates?.likedSpots ?? activeProfile.likedSpots)
+    };
+    localStorage.setItem(guestStorageKey,JSON.stringify(activeProfile));
+    if(travelSceneReady)renderTravelPins();
+    renderTravelCollections();
+    if(recapVisible)renderRecapSlide();
+    return activeProfile;
+  }
   const accounts=readAccounts();
   const accountIndex=accounts.findIndex(account=>account.email===activeProfile.email);
   if(accountIndex<0)throw new Error("The signed-in profile could not be found in local storage.");
@@ -1440,6 +1576,7 @@ function saveProfileUpdates(updates){
   activeProfile=nextProfile;
   if(travelSceneReady)renderTravelPins();
   renderTravelCollections();
+  if(recapVisible)renderRecapSlide();
   return nextProfile;
 }
 
@@ -1479,6 +1616,15 @@ function initializeAccountUi(){
   try{
     const accounts=readAccounts();
     const sessionEmail=localStorage.getItem(accountSessionKey);
+    if(sessionEmail==="guest"){
+      const guest=readGuestProfile()||{
+        isGuest:true,email:"guest@elsewhere.local",username:"Guest Explorer",avatar:"🧭",
+        travelBio:"",travelPins:[],wishlist:[],likedSpots:[]
+      };
+      setAuthenticated(guest);
+      startReminderSession();
+      return;
+    }
     const profile=accounts.find(account=>account.email===sessionEmail);
     if(profile&&typeof profile.username==="string"&&typeof profile.avatar==="string"){
       setAuthenticated(profile);
@@ -1589,9 +1735,9 @@ loginForm.addEventListener("submit",async event=>{
       authStatus.textContent="The email or password is incorrect.";
       return;
     }
-    localStorage.setItem(accountSessionKey,account.email);
     document.getElementById("login-password").value="";
-    setAuthenticated(account);
+    const merged=mergeGuestIntoAccount(account);
+    setAuthenticated(merged);
     startReminderSession();
   }catch(error){
     console.error("Unable to sign in:",error);
@@ -1672,20 +1818,105 @@ signupForm.addEventListener("submit",async event=>{
     const saltBytes=crypto.getRandomValues(new Uint8Array(16));
     const salt=btoa(String.fromCharCode(...saltBytes));
     const passwordHash=await getPasswordHash(password,salt);
-    const account={email,username,avatar:selectedAvatar,travelBio,salt,passwordHash,travelPins:[],wishlist:[]};
-    localStorage.setItem(accountStorageKey,JSON.stringify([...accounts,account]));
-    localStorage.setItem(accountSessionKey,email);
+    const account={email,username,avatar:selectedAvatar,travelBio,salt,passwordHash,travelPins:[],wishlist:[],likedSpots:[]};
+    const merged=mergeGuestIntoAccount(account);
     signupForm.reset();
     travelBioCount.textContent="0 / 600";
     voiceBioStatus.textContent="";
     resetAvatarSelection();
-    setAuthenticated(account);
+    setAuthenticated(merged);
     startReminderSession();
   }catch(error){
     console.error("Unable to create account:",error);
     authStatus.textContent=`Unable to create account: ${error.message}`;
   }finally{
     setAuthBusy(signupForm,false);
+  }
+});
+
+function getFirebaseConfig(){
+  if(window.elsewhereFirebaseConfig&&typeof window.elsewhereFirebaseConfig==="object"){
+    return window.elsewhereFirebaseConfig;
+  }
+  try{
+    const stored=localStorage.getItem("elsewhere.firebaseConfig.v1");
+    if(stored){
+      const config=JSON.parse(stored);
+      if(config&&config.apiKey&&config.authDomain&&config.projectId)return config;
+    }
+  }catch(error){
+    console.warn("Unable to read Firebase configuration:",error);
+  }
+  return null;
+}
+
+async function continueWithSocial(providerName){
+  authStatus.textContent="";
+  const button=document.getElementById(`${providerName}-login-button`);
+  button.disabled=true;
+  const originalLabel=button.querySelector("span").textContent;
+  button.querySelector("span").textContent="Connecting…";
+  try{
+    const config=getFirebaseConfig();
+    let socialProfile=null;
+    if(config){
+      const [{initializeApp,getApps},{getAuth,GoogleAuthProvider,FacebookAuthProvider,signInWithPopup}]=await Promise.all([
+        import("https://esm.sh/firebase@11.10.0/app"),
+        import("https://esm.sh/firebase@11.10.0/auth")
+      ]);
+      const app=getApps().length?getApps()[0]:initializeApp(config);
+      const auth=getAuth(app);
+      const provider=providerName==="google"?new GoogleAuthProvider():new FacebookAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      const result=await signInWithPopup(auth,provider);
+      const user=result.user;
+      socialProfile={
+        email:String(user.email||`${providerName}-${user.uid}@elsewhere.local`).trim().toLowerCase(),
+        username:String(user.displayName||`${providerName==="google"?"Google":"Facebook"} Explorer`).trim().slice(0,24)||"Traveler",
+        avatar:String(user.photoURL||"🧭"),
+        travelBio:"",
+        travelPins:[],
+        wishlist:[],
+        likedSpots:[]
+      };
+    }else{
+      socialProfile={
+        email:`demo-${providerName}@elsewhere.local`,
+        username:providerName==="google"?"Google Explorer":"Facebook Explorer",
+        avatar:"🧭",
+        travelBio:"",
+        travelPins:[],
+        wishlist:[],
+        likedSpots:[]
+      };
+      authStatus.textContent=`Firebase keys are not set yet. Opening ${providerName==="google"?"Google":"Facebook"} demo mode.`;
+    }
+    const merged=mergeGuestIntoAccount(socialProfile);
+    setAuthenticated(merged);
+    startReminderSession();
+  }catch(error){
+    console.error(`Unable to continue with ${providerName}:`,error);
+    authStatus.textContent=`Unable to continue with ${providerName==="google"?"Google":"Facebook"}: ${error.message}`;
+  }finally{
+    button.disabled=false;
+    button.querySelector("span").textContent=originalLabel;
+  }
+}
+
+document.getElementById("google-login-button").addEventListener("click",()=>continueWithSocial("google"));
+document.getElementById("facebook-login-button").addEventListener("click",()=>continueWithSocial("facebook"));
+document.getElementById("guest-login-button").addEventListener("click",()=>{
+  try{
+    const guest=readGuestProfile()||{
+      isGuest:true,email:"guest@elsewhere.local",username:"Guest Explorer",avatar:"🧭",
+      travelBio:"",travelPins:[],wishlist:[],likedSpots:[]
+    };
+    localStorage.setItem(guestStorageKey,JSON.stringify(guest));
+    localStorage.setItem(accountSessionKey,"guest");
+    setAuthenticated(guest);
+  }catch(error){
+    console.error("Unable to start guest mode:",error);
+    authStatus.textContent=`Unable to start guest mode: ${error.message}`;
   }
 });
 
@@ -2032,6 +2263,7 @@ const form=document.getElementById("location-search-form"),input=document.getEle
 let cameraFlight=0;
 let cameraFlightActive=false;
 let cameraFocusLocked=false;
+let isCameraLocked=false;
 let locationRequest=0;
 let selectedDestination=null;
 let currentFlashcards=[];
@@ -2354,42 +2586,65 @@ function getCountryFocus(feature){
 }
 
 function flyToCoordinates(latitude,longitude,angularSpan=0,{lockFocus=true}={}){
-  const radians=THREE.MathUtils.degToRad;
-  const latitudeRadians=radians(latitude),longitudeRadians=radians(longitude);
-  const destination=new THREE.Vector3(
-    Math.cos(latitudeRadians)*Math.cos(longitudeRadians),
-    Math.sin(latitudeRadians),
-    -Math.cos(latitudeRadians)*Math.sin(longitudeRadians)
-  ).applyAxisAngle(new THREE.Vector3(0,1,0),earth.rotation.y).normalize();
-  const verticalFov=radians(camera.fov);
-  const horizontalFov=2*Math.atan(Math.tan(verticalFov/2)*camera.aspect);
-  const targetHalfFov=Math.min(verticalFov,horizontalFov)*.5*.72;
-  const angularHalfSpan=Math.min(radians(angularSpan)/2,Math.PI/2-.01);
-  const distance=angularSpan>0
-    ?THREE.MathUtils.clamp(1+Math.sin(angularHalfSpan)/Math.tan(targetHalfFov),1.035,3.25)
-    :1.07;
-  const startDirection=camera.position.clone().normalize();
-  const startDistance=camera.position.length();
-  const flight=++cameraFlight;
-  const startedAt=performance.now();
-  cameraFlightActive=true;
-  cameraFocusLocked=lockFocus;
+  const altitude=Math.max(.18,Math.min(.75,angularSpan>0
+    ?.45+Math.min(angularSpan/800,.20)
+    :.45));
+  return flyToLocation(latitude,longitude,altitude);
+}
+
+function flyToLocation(lat,lng,altitude=.45){
+  const latitude=Number(lat);
+  const longitude=Number(lng);
+  const targetAltitude=Number(altitude);
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||!Number.isFinite(targetAltitude)){
+    console.warn("Unable to fly to invalid globe coordinates:",lat,lng);
+    return;
+  }
+  if(latitude<-90||latitude>90||longitude<-180||longitude>180){
+    console.warn("Unable to fly outside globe coordinate bounds:",latitude,longitude);
+    return;
+  }
+
+  isCameraLocked=true;
+  cameraFocusLocked=true;
   controls.autoRotate=false;
+  controls.enableDamping=false;
+  controls.target.set(0,0,0);
+  earth.rotation.set(0,0,0);
+  earth.updateMatrixWorld(true);
+  cameraFlight++;
+  cameraFlightActive=true;
+  const flight=cameraFlight;
+  const startedAt=performance.now();
+  const targetPos=getGlobePosition(latitude,longitude,1);
+  targetPos.applyQuaternion(earth.quaternion);
+  const zoomDistance=THREE.MathUtils.clamp(1.65+(targetAltitude-.45)*.55,1.5,2.15);
+  const desiredCamPos=targetPos.clone().normalize().multiplyScalar(zoomDistance);
+  const startPosition=camera.position.clone();
   function animateFlight(now){
     if(flight!==cameraFlight)return;
-    const progress=Math.min((now-startedAt)/1450,1);
+    const progress=Math.min((now-startedAt)/1200,1);
     const eased=1-Math.pow(1-progress,4);
-    const direction=startDirection.clone().slerp(destination,eased).normalize();
-    const zoomDistance=THREE.MathUtils.lerp(startDistance,distance,eased);
-    camera.position.copy(direction.multiplyScalar(zoomDistance));
+    camera.position.lerpVectors(startPosition,desiredCamPos,eased);
+    controls.target.set(0,0,0);
     camera.lookAt(0,0,0);
+    camera.updateMatrixWorld();
     if(progress<1){
       requestAnimationFrame(animateFlight);
       return;
     }
     cameraFlightActive=false;
-    controls.autoRotate=!cameraFocusLocked;
-    controls.update();
+    controls.autoRotate=false;
+    camera.position.copy(desiredCamPos);
+    controls.target.set(0,0,0);
+    camera.lookAt(0,0,0);
+    camera.updateMatrixWorld();
+    console.debug("Elsewhere flyToLocation complete",{
+      lat:latitude,
+      lng:longitude,
+      altitude:targetAltitude,
+      cameraPosition:[camera.position.x,camera.position.y,camera.position.z]
+    });
     updateCountryHover();
   }
   requestAnimationFrame(animateFlight);
@@ -2399,6 +2654,8 @@ controls.addEventListener("start",()=>{
   recordReminderActivity();
   locationRequest++;
   cameraFocusLocked=false;
+  isCameraLocked=false;
+  controls.enableDamping=true;
   if(recapVisible)recapCameraTourToken++;
   if(cameraFlightActive){
     cameraFlight++;
@@ -2923,8 +3180,7 @@ function appendRecapText(parent,tagName,className,text){
 
 function focusRecapPin(pin){
   if(!pin||!recapVisible)return;
-  const span=Math.max(18,Math.min(48,Math.abs(pin.latitude)+Math.abs(pin.longitude)*.14));
-  flyToCoordinates(pin.latitude,pin.longitude,span);
+  flyToLocation(pin.latitude,pin.longitude,.45);
 }
 
 function playRecapCameraSequence(pins){
@@ -2989,8 +3245,9 @@ function animateRecapCounter(element,target,suffix=""){
 function renderRecapProgress(pinCount){
   const progress=document.getElementById("recap-progress");
   progress.replaceChildren();
-  progress.style.setProperty("--recap-slides",String(pinCount+1));
-  for(let index=0;index<=pinCount;index++){
+  const slideCount=pinCount?pinCount+1:3;
+  progress.style.setProperty("--recap-slides",String(slideCount));
+  for(let index=0;index<slideCount;index++){
     const segment=document.createElement("span");
     segment.className="recap-progress-segment";
     const fill=document.createElement("span");
@@ -3003,11 +3260,54 @@ function renderRecapProgress(pinCount){
 
 function renderRecapSlide(){
   const pins=[...getProfilePins()].sort((first,second)=>first.createdAt-second.createdAt);
+  if(pins.length&&recapSlideIndex>pins.length)recapSlideIndex=0;
   const content=document.getElementById("recap-content");
   content.replaceChildren();
   content.className="recap-story";
   renderRecapProgress(pins.length);
-  if(recapSlideIndex===0){
+  if(!pins.length){
+    const previewMessage="Preview Mode: You haven't logged any trips yet! Pin your first destination on the globe to generate your real Travel Recap.";
+    const banner=appendRecapText(content,"div","recap-preview-banner","");
+    const bannerCopy=appendRecapText(banner,"span","","");
+    appendRecapText(bannerCopy,"strong","","PREVIEW MODE");
+    appendRecapText(bannerCopy,"span","",previewMessage);
+
+    if(recapSlideIndex===0){
+      appendRecapText(content,"span","travel-modal-kicker","VIRTUAL BLUEPRINT · SAMPLE ONLY");
+      appendRecapText(content,"h2","travel-modal-title","Your journey, in full color.");
+      appendRecapText(content,"p","travel-modal-copy","This preview is a stylized mockup. It never adds places or changes your real recap data.");
+      const stats=appendRecapText(content,"div","recap-stat-grid","");
+      for(const [value,label] of [
+        ["0","PLACES EXPLORED"],
+        ["0 km","ROUTE DISTANCE"],
+        ["Future vibes","YOUR FUTURE TOP VIBE"]
+      ]){
+        const card=appendRecapText(stats,"div","recap-stat-card","");
+        appendRecapText(card,"span","recap-stat-value",value);
+        appendRecapText(card,"span","recap-stat-label",label);
+      }
+      const blueprint=appendRecapText(content,"div","recap-preview-blueprint","");
+      appendRecapText(blueprint,"span","recap-stop-note","✦ SAMPLE ROUTE BLUEPRINT");
+      appendRecapText(blueprint,"div","recap-preview-route","");
+      appendRecapText(blueprint,"p","travel-modal-copy","Your real places, route, favorites, and travel vibe will appear here.");
+    }else if(recapSlideIndex===1){
+      appendRecapText(content,"span","travel-modal-kicker","SAMPLE PREVIEW · STOP 01");
+      const card=appendRecapText(content,"div","recap-preview-card","");
+      appendRecapText(card,"span","recap-stop-note","YOUR NEXT ADVENTURE");
+      appendRecapText(card,"h3","","Your Future Favorite Place");
+      appendRecapText(card,"p","", "A sample stop showing how pinned destinations and memorable local spots will turn into a personal story.");
+      const vibe=appendRecapText(content,"div","recap-vibe-card","");
+      appendRecapText(vibe,"span","recap-stat-label","YOUR TRAVEL VIBE");
+      appendRecapText(vibe,"strong","recap-vibe-value","Curious · Slow · Discovery-led");
+    }else{
+      appendRecapText(content,"span","travel-modal-kicker","READY FOR YOUR FIRST CHAPTER");
+      appendRecapText(content,"h2","travel-modal-title","The next stop is yours.");
+      appendRecapText(content,"p","travel-modal-copy",previewMessage);
+      const cta=appendRecapText(content,"button","travel-tool-button recap-preview-cta","＋ Add My First Place");
+      cta.type="button";
+      cta.dataset.addFirstPlace="true";
+    }
+  }else if(recapSlideIndex===0){
     appendRecapText(content,"span","travel-modal-kicker","YOUR WORLD, YOUR WAY");
     appendRecapText(content,"h2","travel-modal-title","Your journey, in full color.");
     appendRecapText(content,"p","travel-modal-copy","A little look back at the places you pinned, the miles between them, and the way you love to travel.");
@@ -3032,9 +3332,6 @@ function renderRecapSlide(){
       const replay=appendRecapText(content,"button","recap-replay-button","✦ Replay My Journey");
       replay.type="button";
       replay.dataset.replayJourney="true";
-    }
-    if(!pins.length){
-      appendRecapText(content,"p","recap-empty","Your story starts with a pin. Close this recap, choose “Pin a place,” and click a spot on the globe.");
     }
   }else{
     const pin=pins[recapSlideIndex-1];
@@ -3074,12 +3371,21 @@ function renderRecapSlide(){
     replay.dataset.replayJourney="true";
     if(recapVisible)focusRecapPin(pin);
   }
-  document.getElementById("recap-count").textContent=pins.length
-    ?`${recapSlideIndex===0?"Your Wrapped":`Stop ${recapSlideIndex} of ${pins.length}`}`
-    :"Your travel story";
+  if(!pins.length){
+    document.getElementById("recap-count").textContent=`Preview ${recapSlideIndex+1} of 3`;
+  }else{
+    document.getElementById("recap-count").textContent=recapSlideIndex===0
+      ?"Your Wrapped"
+      :`Stop ${recapSlideIndex} of ${pins.length}`;
+  }
   document.getElementById("recap-previous").disabled=recapSlideIndex===0;
-  document.getElementById("recap-next").disabled=!pins.length||recapSlideIndex>=pins.length;
-  document.getElementById("recap-next").textContent=recapSlideIndex>=pins.length?"Wrapped ✓":"Next →";
+  if(!pins.length){
+    document.getElementById("recap-next").disabled=recapSlideIndex>=2;
+    document.getElementById("recap-next").textContent=recapSlideIndex>=2?"Preview End":"Next →";
+  }else{
+    document.getElementById("recap-next").disabled=recapSlideIndex>=pins.length;
+    document.getElementById("recap-next").textContent=recapSlideIndex>=pins.length?"Wrapped ✓":"Next →";
+  }
 }
 
 function openTravelRecap(){
@@ -3356,7 +3662,7 @@ document.getElementById("visited-modal-list").addEventListener("click",event=>{
   }
   const focus=event.target.closest("[data-focus-pin]");
   const pin=focus&&getProfilePins().find(item=>item.id===focus.dataset.focusPin);
-  if(pin)flyToCoordinates(pin.latitude,pin.longitude,Math.max(18,Math.min(48,Math.abs(pin.latitude)+Math.abs(pin.longitude)*.14)));
+  if(pin)flyToLocation(pin.latitude,pin.longitude,.45);
 });
 document.getElementById("wishlist-modal-add").addEventListener("click",()=>{
   addWishlistEntry("wishlist-modal-status",wishlistAutocomplete.get("wishlist-modal-input")?.selected);
@@ -3495,6 +3801,13 @@ document.getElementById("pin-dialog-form").addEventListener("submit",async event
 document.getElementById("open-recap-button").addEventListener("click",openTravelRecap);
 document.getElementById("recap-close").addEventListener("click",closeTravelRecap);
 document.getElementById("travel-recap").addEventListener("click",event=>{
+  if(event.target.closest("[data-add-first-place]")){
+    closeTravelRecap();
+    setPinDropMode(true);
+    const search=document.getElementById("location-search");
+    if(search)search.focus();
+    return;
+  }
   if(event.target.id==="travel-recap")closeTravelRecap();
 });
 document.getElementById("add-current-visited-button").addEventListener("click",()=>{
@@ -3564,7 +3877,9 @@ document.getElementById("recap-previous").addEventListener("click",()=>{
 document.getElementById("recap-next").addEventListener("click",()=>{
   recapCameraTourToken+=1;
   const pins=[...getProfilePins()].sort((first,second)=>first.createdAt-second.createdAt);
-  recapSlideIndex=Math.min(pins.length,recapSlideIndex+1);
+  recapSlideIndex=pins.length
+    ?Math.min(pins.length,recapSlideIndex+1)
+    :Math.min(2,recapSlideIndex+1);
   if(recapVisible && recapSlideIndex>0){
     const pin=pins[recapSlideIndex-1];
     if(pin)focusRecapPin(pin);
@@ -4165,7 +4480,7 @@ async function resolveWishlistCoordinates(item,statusId){
 
 function flyToWishlistDestination(item){
   if(!Number.isFinite(item.latitude)||!Number.isFinite(item.longitude))return;
-  flyToCoordinates(item.latitude,item.longitude,item.angularSpan||.45);
+  flyToLocation(item.latitude,item.longitude,.45);
 }
 
 function openWishlistPlanner(item){
@@ -4370,15 +4685,12 @@ function showPlace(destination){
 }
 
 async function selectDestination(destinationData,{lockFocus=true}={}){
-  cameraFocusLocked=false;
   const request=++locationRequest;
   if(cameraFlightActive){
     cameraFlight++;
     cameraFlightActive=false;
   }
-  cameraFlight++;
   flashcardGeneration++;
-  controls.autoRotate=true;
   controls.enabled=true;
   const inputName=typeof destinationData==="string"?destinationData.trim():String(destinationData?.name||"").trim();
   if(!inputName)return;
@@ -4465,7 +4777,7 @@ async function selectDestination(destinationData,{lockFocus=true}={}){
   };
   input.value=selectedDestination.displayName||selectedDestination.name;
   showPlace(selectedDestination);
-  flyToCoordinates(selectedDestination.latitude,selectedDestination.longitude,selectedDestination.angularSpan||0,{lockFocus});
+  flyToLocation(selectedDestination.latitude,selectedDestination.longitude,.45);
   document.getElementById("destination-suggestions").hidden=true;
 }
 
@@ -4832,13 +5144,12 @@ document.addEventListener("pointerdown",event=>{
   if(!form.contains(event.target))suggestions.hidden=true;
 });
 random.addEventListener("click",()=>{
-  const [name]=presets[Math.floor(Math.random()*presets.length)];
-  selectDestination(name,{lockFocus:false});
+  const randomCity=priorityCities[Math.floor(Math.random()*priorityCities.length)];
+  selectDestination({...randomCity,kind:"city"});
 });
 document.getElementById("reset-view-button").addEventListener("click",()=>{
   locationRequest++;
-  cameraFocusLocked=false;
-  flyToCoordinates(0,0,180,{lockFocus:false});
+  flyToLocation(0,0,.75);
 });
 const polaroidSlot=document.getElementById("polaroid-slot");
 let flashcardGeneration=0;
@@ -4979,7 +5290,17 @@ restartDiscoveryButton.addEventListener("click",restartDiscovery);
 travelSceneReady=true;
 renderTravelPins();
 function resize(){const w=viewport.clientWidth,h=viewport.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}new ResizeObserver(resize).observe(viewport);addEventListener("resize",resize);
-function animate(){requestAnimationFrame(animate);controls.update();camera.updateMatrixWorld();updateCityMarkers();updateRecapRoute(performance.now());renderer.render(scene,camera);}animate();
+function animate(){
+  requestAnimationFrame(animate);
+  if(!isCameraLocked&&!cameraFlightActive){
+    controls.update();
+  }
+  camera.updateMatrixWorld();
+  updateCityMarkers();
+  updateRecapRoute(performance.now());
+  renderer.render(scene,camera);
+}
+animate();
 </script>
   </body>
 </html>
